@@ -108,6 +108,36 @@ The context will be added and available for filtering.
 
 ---
 
+## Hierarchical Contexts & Tags
+
+Organize contexts with nested structure using slash notation:
+
+| Syntax            | Example Task                |
+| ----------------- | --------------------------- |
+| `@work/meetings`  | Meeting prep @work/meetings |
+| `@home/garage`    | Fix shelf @home/garage      |
+| `#health/fitness` | Morning run #health/fitness |
+| `#work/admin`     | File reports #work/admin    |
+
+### Parent-Includes-Children Filtering
+
+When you filter by a parent context, all children are included:
+
+| Filter    | Shows                                        |
+| --------- | -------------------------------------------- |
+| `@work`   | `@work`, `@work/meetings`, `@work/calls`     |
+| `#health` | `#health`, `#health/fitness`, `#health/diet` |
+
+This allows high-level filtering while maintaining specific organization.
+
+### Benefits
+
+- **Organization**: Group related contexts without clutter
+- **Flexibility**: Filter broadly or specifically
+- **Backwards compatible**: Simple contexts still work normally
+
+---
+
 ## Context Best Practices
 
 ### Start Simple

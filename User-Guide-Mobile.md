@@ -311,6 +311,7 @@ Make sure notifications are enabled:
 
 - **System Theme** — Follow device settings
 - **Light/Dark** — Manual theme selection
+- **Accent Color** — Customize button and highlight colors
 
 ### Language
 
@@ -323,6 +324,7 @@ See [[Data and Sync]] for sync setup.
 
 - **Select Sync File** — Choose a file in your cloud folder
 - **Sync** — Manually trigger sync
+- **Last sync status** — View when data was last synced
 - **Export Backup** — Save data to a file
 
 ### About

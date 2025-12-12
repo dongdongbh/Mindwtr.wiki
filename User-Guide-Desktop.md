@@ -232,6 +232,53 @@ Configure notifications in Settings (coming soon):
 
 When you complete a recurring task, Mindwtr automatically creates the next instance with updated dates.
 
+### Task Dependencies
+
+Block tasks until other tasks are completed:
+
+1. Open the task editor
+2. Under **"Blocked by"**, select the task(s) that must be done first
+3. Blocked tasks are hidden from Next Actions
+4. Parent tasks show **"Unblocks X tasks"** indicator
+
+---
+
+## Bulk Actions
+
+Select multiple tasks to perform batch operations:
+
+1. Click **"Select"** button in the list header
+2. Click tasks to select/deselect them
+3. Use the action bar to:
+   - **Move** — Change status for all selected
+   - **Add Tag** — Add a tag to all selected
+   - **Delete** — Delete all selected
+4. Click **"Done"** to exit selection mode
+
+### Sorting
+
+Use the sort dropdown to order tasks by:
+- Default (status-based)
+- Due date
+- Start date
+- Review date
+- Title (alphabetical)
+- Created (oldest/newest)
+
+---
+
+## Hierarchical Contexts & Tags
+
+Organize with nested contexts and tags:
+
+| Example          | Matches                         |
+| ---------------- | ------------------------------- |
+| `@work`          | `@work`, `@work/meetings`, etc. |
+| `@work/meetings` | Only `@work/meetings`           |
+| `#health`        | `#health`, `#health/diet`, etc. |
+
+Filtering by a parent context includes all children.
+
 ---
 
 ## Keyboard Shortcuts
@@ -258,6 +305,7 @@ Access Settings from the sidebar.
 
 ### Appearance
 - **Theme**: Light, Dark, or System
+- **Accent Color**: Customize button and highlight colors
 
 ### Language
 - English, Chinese (中文)
@@ -268,6 +316,7 @@ Access Settings from the sidebar.
 ### Data Storage
 - View and change sync folder location
 - Manually trigger sync
+- View last sync status
 
 ### About
 - Version info
