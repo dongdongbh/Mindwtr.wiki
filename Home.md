@@ -1,1 +1,80 @@
-Welcome to the Mindwtr wiki!
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/dongdongbh/Mindwtr/main/apps/mobile/assets/images/icon.png" width="120" alt="Mindwtr Logo">
+
+# Mindwtr Wiki
+
+**A complete Getting Things Done (GTD) productivity system for desktop and mobile.**
+
+*Mind Like Water*
+
+[![GitHub](https://img.shields.io/badge/GitHub-Mindwtr-blue?logo=github)](https://github.com/dongdongbh/Mindwtr)
+[![License](https://img.shields.io/badge/License-MIT-green)](https://github.com/dongdongbh/Mindwtr/blob/main/LICENSE)
+
+</div>
+
+---
+
+## 📚 Table of Contents
+
+### Getting Started
+- [[Getting Started]] — Quick installation and first steps
+- [[FAQ]] — Frequently asked questions
+
+### User Guides
+- [[User Guide Desktop]] — Complete desktop app documentation
+  - [[Desktop Installation]] — Install on Linux, Windows, macOS
+  - [[Desktop Keyboard Shortcuts]] — Vim and Emacs keybindings
+- [[User Guide Mobile]] — Complete mobile app documentation
+  - [[Mobile Installation]] — Install on Android and iOS
+
+### GTD Methodology
+- [[GTD Overview]] — Introduction to Getting Things Done
+- [[GTD Best Practices]] — Master the GTD methodology
+- [[GTD Workflow in Mindwtr]] — How to implement GTD with this app
+- [[Contexts and Tags]] — Location and energy-based contexts
+- [[Weekly Review]] — Step-by-step review process
+
+### Data & Sync
+- [[Data and Sync]] — Storage locations and sync setup
+
+### Developer Documentation
+- [[Developer Guide]] — Development setup and overview
+- [[Architecture]] — Technical architecture and design
+- [[Core API]] — `@mindwtr/core` package documentation
+- [[Contributing]] — How to contribute to Mindwtr
+
+---
+
+## ✨ Key Features
+
+| Feature               | Description                                        |
+| --------------------- | -------------------------------------------------- |
+| 📥 **Inbox**           | Capture everything with quick-add                  |
+| ▶️ **Next Actions**    | Context-filtered actionable tasks                  |
+| 📁 **Projects**        | Multi-step outcomes with sequential/parallel modes |
+| 🏷️ **Contexts**        | @home, @work, @errands, #focused, #lowenergy       |
+| ⏳ **Waiting For**     | Track delegated items                              |
+| 💭 **Someday/Maybe**   | Incubate future ideas                              |
+| 📅 **Calendar**        | Time-based task planning                           |
+| 📋 **Weekly Review**   | Guided GTD review wizard                           |
+| 🔁 **Recurring Tasks** | Daily, weekly, monthly, yearly                     |
+| 🔄 **File-based Sync** | Dropbox, Syncthing, Google Drive                   |
+| 🌍 **i18n**            | English and Chinese                                |
+| 🖥️ **Cross-Platform**  | Desktop (Tauri) + Mobile (React Native)            |
+
+---
+
+## 🚀 Quick Links
+
+- **New to GTD?** Start with [[GTD Overview]]
+- **Installing the app?** See [[Getting Started]]
+- **Want to contribute?** Check [[Developer Guide]]
+
+---
+
+<div align="center">
+
+*Built with ❤️ by [dongdongbh](https://dongdongbh.tech)*
+
+</div>

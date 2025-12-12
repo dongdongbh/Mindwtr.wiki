@@ -1,0 +1,249 @@
+# User Guide: Desktop
+
+The Mindwtr desktop app is built with [Tauri v2](https://tauri.app/), providing a lightweight, fast experience across Windows, macOS, and Linux.
+
+## Overview
+
+The desktop app features a sidebar navigation with all GTD views and a main content area.
+
+---
+
+## Views
+
+### 📥 Inbox
+
+Your capture zone. All new tasks land here before processing.
+
+- **Add tasks** using the input field at the bottom
+- **Quick-add syntax** is supported (see [[Getting Started]])
+- **Process Inbox** using the clarify workflow
+
+### ▶️ Next Actions
+
+Context-filtered list of actionable tasks.
+
+- Filter by context (e.g., @home, @work, @errands)
+- Filter by energy level (#focused, #lowenergy)
+- Tasks marked as "next" status appear here
+- Sequential projects only show their first incomplete task
+
+### 📅 Agenda
+
+Your daily focus dashboard showing:
+
+- **Today's Focus** — Up to 3 starred priority tasks
+- **In Progress** — Currently active tasks
+- **Overdue** — Past due items
+- **Due Today** — Tasks due today
+- **Review Due** — Items with tickler dates
+- **Upcoming** — Tasks due in the next few days
+
+### 📁 Projects
+
+Multi-step outcomes containing related tasks.
+
+- **Sequential mode** — Only first incomplete task shows in Next Actions
+- **Parallel mode** — All tasks show in Next Actions
+- **Support notes** — Add planning notes and reference material
+- **Review date** — Set tickler dates for project review
+- **Complete/Archive** — Mark projects as done or archive them
+
+### 🏷️ Contexts
+
+Filter tasks by location or tool context:
+
+- `@home`, `@work`, `@errands`, `@agendas`
+- `@computer`, `@phone`, `@anywhere`
+- Energy contexts: `#focused`, `#lowenergy`, `#creative`, `#routine`
+
+### ⏳ Waiting For
+
+Track delegated items or tasks waiting on external events.
+
+### 💭 Someday/Maybe
+
+Incubate ideas you might want to pursue later.
+
+### 🗓️ Calendar
+
+Time-based view of tasks with due dates or start times.
+
+### 📋 Board View
+
+Kanban-style drag-and-drop board with columns:
+
+- **Next Actions** — Ready to work on
+- **In Progress** — Currently active
+- **Done** — Completed tasks
+
+### ✅ Done
+
+Completed tasks.
+
+### 📦 Archived
+
+Archived tasks. You can restore or permanently delete items here.
+
+### 📝 Weekly Review
+
+Guided GTD review wizard with steps:
+
+1. Process Inbox
+2. Review Calendar
+3. Follow up Waiting For
+4. Review Projects
+5. Review Someday/Maybe
+
+See [[Weekly Review]] for detailed guidance.
+
+---
+
+## Quick Capture
+
+### Global Hotkey
+
+Capture tasks from anywhere on your desktop without switching windows:
+
+1. Press the global hotkey (configurable in Settings)
+2. Type your task with quick-add syntax
+3. Press Enter to add to Inbox
+4. Continue what you were doing
+
+### Tray Icon
+
+Click the system tray icon for instant capture:
+
+- Quick-add input appears
+- Use natural language syntax
+- Task goes directly to Inbox
+
+### Quick-Add Syntax
+
+Mindwtr parses natural language when adding tasks:
+
+| Syntax       | Example           | Result              |
+| ------------ | ----------------- | ------------------- |
+| `@context`   | `@home`           | Adds context        |
+| `#tag`       | `#focused`        | Adds tag            |
+| `+Project`   | `+HomeReno`       | Assigns to project  |
+| `/due:date`  | `/due:friday`     | Sets due date       |
+| `/note:text` | `/note:call back` | Adds description    |
+| `/next`      | `/next`           | Sets status to next |
+
+**Date formats:** today, tomorrow, friday, next week, in 3 days, 2025-01-15
+
+---
+
+## Notifications & Reminders
+
+Mindwtr sends desktop notifications to keep you on track:
+
+### Types of Notifications
+
+- **Due date reminders** — Alerts when tasks are due
+- **Start time alerts** — Reminds you when it's time to begin
+- **Recurring task reminders** — Notifications for recurring items
+
+### Snooze
+
+When a notification appears, you can:
+- **Dismiss** — Close the notification
+- **Snooze** — Remind again later (5 min, 15 min, 1 hour, etc.)
+
+### Settings
+
+Configure notifications in Settings (coming soon):
+- Enable/disable notifications
+- Set reminder lead time
+- Choose snooze intervals
+
+---
+
+## Task Management
+
+### Creating Tasks
+
+1. Use the input field at the bottom of any list view
+2. Use the global hotkey from anywhere
+3. Click the tray icon for quick capture
+4. Type your task title with quick-add syntax
+5. Press Enter to add
+
+### Editing Tasks
+
+- Click on a task to open the edit panel
+- Edit: title, status, contexts, tags, description, location
+- Set: due date, start date, review date, time estimate, recurrence
+- Manage checklist items
+- Assign to a project
+
+### Task Properties
+
+| Property          | Description                                                      |
+| ----------------- | ---------------------------------------------------------------- |
+| **Status**        | inbox, todo, next, in-progress, waiting, someday, done, archived |
+| **Contexts**      | Location/tool tags (e.g., @home, @work)                          |
+| **Tags**          | Energy/mode tags (e.g., #focused, #lowenergy)                    |
+| **Due Date**      | When the task is due                                             |
+| **Start Date**    | When to start working on it                                      |
+| **Review Date**   | Tickler date for review                                          |
+| **Time Estimate** | 5min, 15min, 30min, 1hr, 2hr+                                    |
+| **Recurrence**    | daily, weekly, monthly, yearly                                   |
+| **Checklist**     | Sub-items for multi-step tasks                                   |
+| **Description**   | Notes and details                                                |
+| **Location**      | Physical location                                                |
+| **Project**       | Parent project assignment                                        |
+
+### Recurring Tasks
+
+When you complete a recurring task, Mindwtr automatically creates the next instance with updated dates.
+
+---
+
+## Keyboard Shortcuts
+
+Mindwtr supports **Vim** and **Emacs** keybinding presets. Change in Settings.
+
+See [[Desktop Keyboard Shortcuts]] for the complete list.
+
+**Quick reference (Vim):**
+- `/` — Open search
+- `?` — Show shortcuts help
+- `gi` — Go to Inbox
+- `gn` — Go to Next Actions
+- `j/k` — Move selection down/up
+- `e` — Edit selected task
+- `x` — Toggle done
+- `dd` — Delete task
+
+---
+
+## Settings
+
+Access Settings from the sidebar.
+
+### Appearance
+- **Theme**: Light, Dark, or System
+
+### Language
+- English, Chinese (中文)
+
+### Keyboard Shortcuts
+- Vim or Emacs preset
+
+### Data Storage
+- View and change sync folder location
+- Manually trigger sync
+
+### About
+- Version info
+- Check for updates
+- Links to website and GitHub
+
+---
+
+## See Also
+
+- [[Desktop Installation]]
+- [[Desktop Keyboard Shortcuts]]
+- [[Data and Sync]]

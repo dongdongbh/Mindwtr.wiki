@@ -1,0 +1,304 @@
+# User Guide: Mobile
+
+The Mindwtr mobile app is built with React Native and Expo, providing a native experience on Android and iOS.
+
+## Overview
+
+The mobile app uses tab navigation for main views and a drawer for additional views.
+
+---
+
+## Navigation
+
+### Bottom Tabs
+
+| Tab          | Description                        |
+| ------------ | ---------------------------------- |
+| 📥 **Inbox**  | Capture and process incoming items |
+| ▶️ **Next**   | Context-filtered next actions      |
+| 📅 **Agenda** | Today's focus and upcoming tasks   |
+| 📝 **Review** | Task review and status changes     |
+
+### Drawer Menu
+
+Swipe from the left edge or tap the menu icon to access:
+
+- 📁 **Projects** — Multi-step outcomes
+- 🏷️ **Contexts** — Filter by context
+- ⏳ **Waiting For** — Delegated items
+- 💭 **Someday/Maybe** — Future ideas
+- 📦 **Archived** — Archived tasks
+- ⚙️ **Settings** — App preferences
+
+---
+
+## Quick Capture
+
+Mindwtr offers multiple ways to capture tasks quickly on mobile.
+
+### Share Sheet
+
+Capture tasks from any app using the share sheet:
+
+1. In any app (browser, email, notes), find something you want to capture
+2. Tap the **Share** button
+3. Select **Mindwtr** from the share options
+4. The content is added to your Inbox automatically
+
+Great for:
+- Saving articles to read later
+- Capturing emails as tasks
+- Adding links from web browsing
+
+### Home Widget
+
+Add the Mindwtr widget to your home screen for one-tap capture:
+
+1. Long-press on your home screen
+2. Select **Widgets**
+3. Find and add the **Mindwtr** widget
+4. Tap the widget to quickly add a task
+
+### Quick-Add Syntax
+
+Mindwtr parses natural language when adding tasks:
+
+| Syntax       | Example           | Result             |
+| ------------ | ----------------- | ------------------ |
+| `@context`   | `@home`           | Adds context       |
+| `#tag`       | `#focused`        | Adds tag           |
+| `+Project`   | `+HomeReno`       | Assigns to project |
+| `/due:date`  | `/due:friday`     | Sets due date      |
+| `/note:text` | `/note:call back` | Adds description   |
+
+**Date formats:** today, tomorrow, friday, next week, in 3 days
+
+---
+
+## Inbox
+
+Your capture zone for quick task entry.
+
+### Adding Tasks
+
+1. Tap the input field at the bottom
+2. Use the share sheet from other apps
+3. Tap the home widget
+4. Type your task with quick-add syntax
+5. Tap the add button or press Enter
+
+### Processing Inbox
+
+Tap **Process Inbox** to start the clarify workflow:
+
+1. **Is this actionable?**
+   - Yes → Continue
+   - No → Trash or Someday/Maybe
+
+2. **Will it take less than 2 minutes?**
+   - Yes → Do it now, mark Done
+   - No → Continue
+
+3. **What's next?**
+   - I'll do it → Add context, move to Next Actions
+   - Delegate → Move to Waiting For
+
+4. **Where will you do this?**
+   - Select contexts (@home, @work, etc.)
+   - Add custom contexts
+
+5. **Assign to a project?** (Optional)
+   - Select a project or skip
+
+---
+
+## Next Actions
+
+Your context-filtered list of actionable tasks.
+
+### Features
+
+- **Context filter** — Tap a context chip to filter
+- **Task count** — Shows number of ready tasks
+- **Promote section** — Todo tasks ready to become Next Actions
+
+### Quick Status
+
+Tap the status badge on any task to quickly change its status.
+
+---
+
+## Agenda
+
+Your daily focus dashboard.
+
+### Sections
+
+| Section           | Content                        |
+| ----------------- | ------------------------------ |
+| **Today's Focus** | Up to 3 starred priority tasks |
+| **In Progress**   | Currently active tasks         |
+| **Overdue**       | Past due items                 |
+| **Due Today**     | Tasks due today                |
+| **Next Actions**  | Ready tasks without due dates  |
+| **Review Due**    | Items with tickler dates       |
+| **Upcoming**      | Tasks due in the next few days |
+
+### Focus Tasks
+
+- Tap the star icon on any task to add to Today's Focus (max 3)
+- Starred tasks appear at the top for visibility
+
+---
+
+## Review
+
+Review your tasks and update their status.
+
+- See task details (description, start time, deadline, contexts)
+- Quickly mark tasks as done
+- Navigate between tasks
+
+---
+
+## Projects
+
+Manage multi-step outcomes.
+
+### Project List
+
+- View all active projects
+- See task count per project
+- Tap to view project details
+
+### Project Details
+
+- View all tasks in the project
+- Add new tasks
+- Edit project settings (name, color, notes)
+- Set sequential or parallel mode
+- Set review date
+- Complete or archive the project
+
+### Sequential vs Parallel
+
+| Mode           | Behavior                                             |
+| -------------- | ---------------------------------------------------- |
+| **Sequential** | Only the first incomplete task shows in Next Actions |
+| **Parallel**   | All project tasks show in Next Actions               |
+
+---
+
+## Swipe Actions
+
+Quickly manage tasks with swipe gestures:
+
+| View             | Swipe Right | Result             |
+| ---------------- | ----------- | ------------------ |
+| **Inbox**        | Done        | Marks task as done |
+| **Next Actions** | (varies)    | Quick action       |
+
+---
+
+## Contexts
+
+Browse and filter tasks by context.
+
+### Location Contexts
+
+- `@home` — Tasks to do at home
+- `@work` — Tasks for the office
+- `@errands` — Out and about
+- `@agendas` — Discussion items
+- `@computer` — Need a computer
+- `@phone` — Need a phone
+- `@anywhere` — Can do anywhere
+
+### Energy Contexts
+
+- `#focused` — Deep work requiring concentration
+- `#lowenergy` — Simple tasks for tired moments
+- `#creative` — Brainstorming and ideation
+- `#routine` — Repetitive/mechanical tasks
+
+---
+
+## Waiting For
+
+Track items delegated or waiting on external events.
+
+- View all waiting tasks
+- See deadlines
+- Move to Next when ready
+- Mark as Done when received
+
+---
+
+## Someday/Maybe
+
+Incubate ideas for the future.
+
+- Review periodically during Weekly Review
+- Activate by moving to Next Actions
+- Archive if no longer relevant
+
+---
+
+## Notifications & Reminders
+
+Mindwtr sends push notifications to keep you on track.
+
+### Types of Notifications
+
+- **Due date reminders** — Alerts when tasks are due
+- **Start time alerts** — Reminds you when it's time to begin
+- **Recurring task reminders** — Notifications for recurring items
+
+### Snooze
+
+When a notification appears, you can snooze it directly:
+- Tap **Snooze** to be reminded later
+- Choose from preset intervals (5 min, 15 min, 1 hour, etc.)
+
+### Permissions
+
+Make sure notifications are enabled:
+1. Go to device **Settings → Apps → Mindwtr**
+2. Enable **Notifications**
+3. Allow alerts and sounds as desired
+
+---
+
+## Settings
+
+### Appearance
+
+- **System Theme** — Follow device settings
+- **Light/Dark** — Manual theme selection
+
+### Language
+
+- English
+- Chinese (中文)
+
+### Data & Sync
+
+See [[Data and Sync]] for sync setup.
+
+- **Select Sync File** — Choose a file in your cloud folder
+- **Sync** — Manually trigger sync
+- **Export Backup** — Save data to a file
+
+### About
+
+- Version number
+- Check for updates
+- Website and GitHub links
+
+---
+
+## See Also
+
+- [[Mobile Installation]]
+- [[Data and Sync]]
+- [[GTD Workflow in Mindwtr]]
