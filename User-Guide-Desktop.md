@@ -96,6 +96,40 @@ Guided GTD review wizard with steps:
 
 See [[Weekly Review]] for detailed guidance.
 
+### 🔍 Global Search
+
+Powerful search with operators to find anything instantly.
+
+**Open:** Press `/` or `Ctrl/Cmd + K` or click the search icon.
+
+#### Search Operators
+
+| Operator   | Example            | Description                   |
+| ---------- | ------------------ | ----------------------------- |
+| `status:`  | `status:next`      | Filter by task status         |
+| `-status:` | `-status:done`     | Exclude a status              |
+| `context:` | `context:@home`    | Filter by context             |
+| `tag:`     | `tag:#focused`     | Filter by tag                 |
+| `project:` | `project:HomeReno` | Filter by project name or ID  |
+| `due:`     | `due:today`        | Tasks due on date             |
+| `due:<=`   | `due:<=7d`         | Tasks due within 7 days       |
+| `start:`   | `start:>=tomorrow` | Tasks starting from date      |
+| `created:` | `created:>=30d`    | Tasks created in last 30 days |
+| `OR`       | `@home OR @work`   | Match either condition        |
+
+**Date formats:** `today`, `tomorrow`, `7d` (7 days), `2w` (2 weeks), `1m` (1 month), `2025-01-15`
+
+#### Saved Searches
+
+Save frequently used searches for quick access:
+
+1. Enter your search query with operators
+2. Click **"Save Search"** button
+3. Name your search (e.g., "Work tasks due soon")
+4. Access from the **Saved Searches** section in the sidebar
+
+**To delete a saved search:** Open the saved search, then click the trash icon.
+
 ---
 
 ## Quick Capture

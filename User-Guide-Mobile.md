@@ -23,14 +23,50 @@ The mobile app uses tab navigation for main views and a drawer for additional vi
 
 Swipe from the left edge or tap the menu icon to access:
 
-- 📁 **Projects** — Multi-step outcomes
+- 🏠 **Main** — Bottom tabs home
+- 📋 **Board** — Kanban board view
+- 🗓️ **Calendar** — Calendar view
 - 🏷️ **Contexts** — Filter by context
 - ⏳ **Waiting For** — Delegated items
 - 💭 **Someday/Maybe** — Future ideas
+- 📁 **Projects** — Multi-step outcomes
 - 📦 **Archived** — Archived tasks
 - ⚙️ **Settings** — App preferences
 
 ---
+
+## Global Search
+
+Tap the **search icon** in the header to open Global Search.
+
+### Search Operators
+
+Use operators for powerful filtering:
+
+| Operator   | Example            | Description             |
+| ---------- | ------------------ | ----------------------- |
+| `status:`  | `status:next`      | Filter by task status   |
+| `-status:` | `-status:done`     | Exclude a status        |
+| `context:` | `context:@home`    | Filter by context       |
+| `tag:`     | `tag:#focused`     | Filter by tag           |
+| `project:` | `project:HomeReno` | Filter by project       |
+| `due:`     | `due:today`        | Tasks due on date       |
+| `due:<=`   | `due:<=7d`         | Tasks due within 7 days |
+| `OR`       | `@home OR @work`   | Match either condition  |
+
+### Saved Searches
+
+Save frequently used searches:
+
+1. Enter your search query
+2. Tap **"Save Search"**
+3. Name your search
+4. Access from the drawer under **Saved Searches**
+
+**To delete:** Open the saved search, tap the trash icon in the header.
+
+---
+
 
 ## Quick Capture
 
