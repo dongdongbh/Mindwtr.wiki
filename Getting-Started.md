@@ -68,9 +68,9 @@ Mindwtr supports natural language quick-add. Type directly in the task input:
 
 ## Next Steps
 
-- Learn about [[GTD-Overview|GTD methodology]]
-- Explore the [[User-Guide-Desktop]] or [[User-Guide-Mobile]]
-- Set up [[Data-and-Sync|sync with other devices]]
+- Learn about [[GTD Overview]]
+- Explore the [[User Guide Desktop]] or [[User Guide Mobile]]
+- Set up [[Data and Sync]]
 
 ---
 
