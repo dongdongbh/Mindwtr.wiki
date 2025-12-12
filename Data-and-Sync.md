@@ -83,6 +83,28 @@ Mindwtr will automatically sync on startup and when data changes.
 > **Tip:** For Nextcloud, the URL format is:
 > `https://your-server.com/remote.php/dav/files/USERNAME/path/to/data.json`
 
+### Cloud Sync
+
+Sync to a self-hosted Mindwtr cloud server:
+
+1. Open **Settings → Data & Sync**
+2. Set **Sync Backend** to **Cloud**
+3. Enter your cloud server details:
+   - **URL** — Server endpoint (e.g., `https://your-server.com/v1/data`)
+   - **Token** — Bearer token for authentication
+4. Click **Save**
+
+**Running your own cloud server:**
+
+```bash
+# From monorepo root
+bun run --filter mindwtr-cloud dev -- --port 8787
+
+# Server stores data in ./data/<token-hash>.json
+```
+
+See [[Developer Guide]] for more details on self-hosting.
+
 ---
 
 ## Mobile Sync Setup

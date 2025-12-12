@@ -217,7 +217,118 @@ See [[Architecture]] for detailed technical design.
 - **Shared Core:** Business logic in `@mindwtr/core`
 - **Platform Apps:** Desktop and Mobile use the shared core
 - **Local Storage:** Data persisted locally
-- **File Sync:** Optional sync via shared folder
+- **Multiple Sync:** File, WebDAV, or Cloud sync
+
+---
+
+## CLI Tool
+
+Command-line interface for scripting and automation:
+
+```bash
+# Add a task
+bun mindwtr:cli -- add "Call mom @phone #family"
+
+# List active tasks
+bun mindwtr:cli -- list
+
+# List with filters
+bun mindwtr:cli -- list --status next --query "due:<=7d"
+
+# Complete a task
+bun mindwtr:cli -- complete <taskId>
+
+# Search
+bun mindwtr:cli -- search "@work"
+```
+
+**Options:**
+- `--data <path>` — Override data.json location
+- `MINDWTR_DATA` — Environment variable for data path
+
+---
+
+## Local REST API
+
+Run a local API server for scripting and integrations:
+
+```bash
+# Start API server
+bun mindwtr:api -- --port 4317
+
+# With auth token
+MINDWTR_API_TOKEN=secret bun mindwtr:api -- --port 4317
+```
+
+### Endpoints
+
+| Method   | Endpoint              | Description           |
+| -------- | --------------------- | --------------------- |
+| `GET`    | `/health`             | Health check          |
+| `GET`    | `/tasks`              | List tasks            |
+| `GET`    | `/tasks?status=next`  | Filter by status      |
+| `GET`    | `/tasks?query=@work`  | Search tasks          |
+| `POST`   | `/tasks`              | Create task           |
+| `PATCH`  | `/tasks/:id`          | Update task           |
+| `DELETE` | `/tasks/:id`          | Soft delete task      |
+| `POST`   | `/tasks/:id/complete` | Mark task done        |
+| `GET`    | `/projects`           | List projects         |
+| `GET`    | `/search?query=...`   | Search tasks+projects |
+
+**Example:**
+```bash
+# Add task via API
+curl -X POST http://localhost:4317/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"input": "Review PR @work /due:tomorrow"}'
+
+# Complete task
+curl -X POST http://localhost:4317/tasks/<id>/complete
+```
+
+---
+
+## Cloud Server
+
+Self-hosted cloud sync backend:
+
+```bash
+# From monorepo root
+bun run --filter mindwtr-cloud dev -- --port 8787
+```
+
+### Endpoints
+
+| Method | Endpoint   | Description    |
+| ------ | ---------- | -------------- |
+| `GET`  | `/health`  | Health check   |
+| `GET`  | `/v1/data` | Get user data  |
+| `PUT`  | `/v1/data` | Save user data |
+
+**Authentication:** `Authorization: Bearer <token>`
+
+Each token gets its own data file (SHA-256 hashed filename).
+
+**Environment:**
+- `PORT` — Server port (default 8787)
+- `HOST` — Bind address (default 0.0.0.0)
+- `MINDWTR_CLOUD_DATA_DIR` — Data directory
+
+---
+
+## Web App (PWA)
+
+Run the desktop UI in a browser with PWA support:
+
+```bash
+# Development
+bun desktop:web
+
+# Production build
+bun desktop:web:build
+```
+
+Uses localStorage for data storage and includes offline support via service worker.
 
 ---
 
