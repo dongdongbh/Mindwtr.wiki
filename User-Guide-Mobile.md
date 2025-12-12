@@ -318,11 +318,25 @@ Make sure notifications are enabled:
 - English
 - Chinese (中文)
 
+### Notifications
+
+**Task Reminders:**
+- Enable/disable notifications for due dates and start times
+
+**Daily Digest:**
+- **Morning Briefing** — Summary of due today, overdue, and focus tasks
+- **Evening Review** — Prompt to review and wrap up the day
+- Configure times for each
+
 ### Data & Sync
 
 See [[Data and Sync]] for sync setup.
 
-- **Select Sync File** — Choose a file in your cloud folder
+**Sync Backend:**
+- **File** — Sync via a shared JSON file (Dropbox, Google Drive, etc.)
+- **WebDAV** — Sync to a WebDAV server (Nextcloud, ownCloud, etc.)
+
+**Other Options:**
 - **Sync** — Manually trigger sync
 - **Last sync status** — View when data was last synced
 - **Export Backup** — Save data to a file

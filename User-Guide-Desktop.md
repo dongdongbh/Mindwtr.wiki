@@ -224,7 +224,9 @@ Configure notifications in Settings (coming soon):
 | **Time Estimate** | 5min, 15min, 30min, 1hr, 2hr+                                    |
 | **Recurrence**    | daily, weekly, monthly, yearly                                   |
 | **Checklist**     | Sub-items for multi-step tasks                                   |
-| **Description**   | Notes and details                                                |
+| **Description**   | Markdown-formatted notes with preview                            |
+| **Attachments**   | Files and links attached to the task                             |
+| **Blocked By**    | Tasks that must complete before this one                         |
 | **Location**      | Physical location                                                |
 | **Project**       | Parent project assignment                                        |
 
@@ -313,10 +315,27 @@ Access Settings from the sidebar.
 ### Keyboard Shortcuts
 - Vim or Emacs preset
 
-### Data Storage
-- View and change sync folder location
-- Manually trigger sync
-- View last sync status
+### Notifications
+
+**Task Reminders:**
+- Enable/disable task notifications for due dates and start times
+
+**Daily Digest:**
+- **Morning Briefing** — Summary of due today, overdue, and focus tasks
+- **Evening Review** — Prompt to review and wrap up the day
+- Configure times (e.g., 9:00 AM, 8:00 PM)
+
+### Data & Sync
+
+**Sync Backend:**
+- **File** — Sync via a shared JSON file (Dropbox, Google Drive, etc.)
+- **WebDAV** — Sync to a WebDAV server (Nextcloud, ownCloud, etc.)
+
+For WebDAV, configure:
+- Server URL (full path to sync file)
+- Username and Password
+
+See [[Data and Sync]] for detailed setup.
 
 ### About
 - Version info

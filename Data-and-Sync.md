@@ -1,6 +1,6 @@
 # Data and Sync
 
-Mindwtr stores data locally and supports file-based synchronization between devices.
+Mindwtr stores data locally and supports multiple synchronization options between devices.
 
 ---
 
@@ -22,9 +22,13 @@ Data is stored in the app's internal storage using AsyncStorage.
 
 ---
 
-## Sync Overview
+## Sync Backends
 
-Mindwtr uses **file-based sync** with a Last-Write-Wins (LWW) merge strategy. This works with any folder-based sync service:
+Mindwtr supports two sync backends:
+
+### File Sync
+
+Sync via a shared JSON file with any folder-based sync service:
 
 - Dropbox
 - Google Drive
@@ -33,12 +37,18 @@ Mindwtr uses **file-based sync** with a Last-Write-Wins (LWW) merge strategy. Th
 - iCloud Drive
 - Any network folder
 
-### How It Works
+### WebDAV Sync
 
-1. You configure a **sync folder** (e.g., `~/Dropbox/Mindwtr/`)
-2. Mindwtr reads/writes a `data.json` file in this folder
-3. Your sync service replicates the file to other devices
-4. Other Mindwtr instances merge the incoming data
+Sync directly to a WebDAV server:
+
+- Nextcloud
+- ownCloud
+- Box.com
+- Any WebDAV-compatible server
+
+---
+
+## How Sync Works
 
 ### Merge Strategy
 
@@ -51,27 +61,27 @@ Mindwtr uses **Last-Write-Wins (LWW)** per item:
 
 ## Desktop Sync Setup
 
-### 1. Configure Sync Folder
+### File Sync
 
-1. Open **Settings**
-2. In the **Data Storage** section, click **Change Location**
-3. Select a folder in your sync service (e.g., `~/Dropbox/Mindwtr/`)
+1. Open **Settings → Data & Sync**
+2. Set **Sync Backend** to **File**
+3. Click **Change Location** and select a folder in your sync service
 4. Click **Save**
 
-### 2. Initial Sync
+Mindwtr will automatically sync on startup and when data changes.
 
-1. In Settings, click **Sync Now**
-2. Mindwtr will:
-   - Read any existing data from the sync folder
-   - Merge with local data
-   - Write the merged result back
+### WebDAV Sync
 
-### 3. Automatic Sync
+1. Open **Settings → Data & Sync**
+2. Set **Sync Backend** to **WebDAV**
+3. Enter your WebDAV server details:
+   - **URL** — Full path to sync file (e.g., `https://nextcloud.example.com/remote.php/dav/files/user/Mindwtr/data.json`)
+   - **Username** — Your WebDAV username
+   - **Password** — Your WebDAV password
+4. Click **Save WebDAV**
 
-After configuration, Mindwtr will:
-- Read from the sync folder on startup
-- Merge when the sync file changes
-- Write changes when you modify tasks
+> **Tip:** For Nextcloud, the URL format is:
+> `https://your-server.com/remote.php/dav/files/USERNAME/path/to/data.json`
 
 ---
 
