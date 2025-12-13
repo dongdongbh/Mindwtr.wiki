@@ -28,6 +28,9 @@
 
 **Data & Sync**
 * [[Data and Sync]]
+* [[Cloud Sync]]
+* [[Local API]]
+* [[Web App PWA]]
 
 ---
 
