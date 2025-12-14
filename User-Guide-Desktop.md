@@ -221,7 +221,7 @@ Configure notifications in Settings (coming soon):
 | **Due Date**      | When the task is due                                             |
 | **Start Date**    | When to start working on it                                      |
 | **Review Date**   | Tickler date for review                                          |
-| **Time Estimate** | 5min, 15min, 30min, 1hr, 2hr+                                    |
+| **Time Estimate** | 5min, 10min, 15min, 30min, 1hr, 2hr, 3hr, 4hr, 4hr+              |
 | **Recurrence**    | daily, weekly, monthly, yearly                                   |
 | **Checklist**     | Sub-items for multi-step tasks                                   |
 | **Description**   | Markdown-formatted notes with preview                            |

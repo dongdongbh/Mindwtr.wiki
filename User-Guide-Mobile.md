@@ -12,12 +12,13 @@ The mobile app uses tab navigation for main views and a drawer for additional vi
 
 ### Bottom Tabs
 
-| Tab          | Description                        |
-| ------------ | ---------------------------------- |
-| 📥 **Inbox**  | Capture and process incoming items |
-| ▶️ **Next**   | Context-filtered next actions      |
-| 📅 **Agenda** | Today's focus and upcoming tasks   |
-| 📝 **Review** | Task review and status changes     |
+| Tab            | Description                          |
+| -------------- | ------------------------------------ |
+| 📥 **Inbox**    | Capture and process incoming items   |
+| ▶️ **Next**     | Context-filtered next actions        |
+| 📅 **Agenda**   | Today's focus and upcoming tasks     |
+| 🗓️ **Calendar** | Time-based view with task scheduling |
+| ☰ **Menu**     | Access Board, Review, and more       |
 
 ### Drawer Menu
 
@@ -25,7 +26,7 @@ Swipe from the left edge or tap the menu icon to access:
 
 - 🏠 **Main** — Bottom tabs home
 - 📋 **Board** — Kanban board view
-- 🗓️ **Calendar** — Calendar view
+- 📝 **Review** — Task review and status changes
 - 🏷️ **Contexts** — Filter by context
 - ⏳ **Waiting For** — Delegated items
 - 💭 **Someday/Maybe** — Future ideas
@@ -194,6 +195,40 @@ Review your tasks and update their status.
 - See task details (description, start time, deadline, contexts)
 - Quickly mark tasks as done
 - Navigate between tasks
+- **Select mode**: Batch select tasks and share them
+
+---
+
+## Calendar
+
+Time-based view with scheduling capabilities.
+
+### Views
+
+- **Month View** — Overview of tasks with due dates
+- **Day View** — Detailed timeline with scheduled tasks and external events
+
+### Scheduling Tasks
+
+1. On the Calendar day view, tap **Schedule Tasks**
+2. Select from Next Actions (shown first) or search Todo tasks
+3. Mindwtr finds the earliest free slot (avoids conflicts with external events)
+4. Task gets a start time based on its time estimate
+
+### Drag to Reschedule
+
+- Long-press a scheduled task block
+- Drag to a new time slot (snaps to 5-minute intervals)
+- Release to update the start time
+
+### External Calendars (iCal/ICS)
+
+Subscribe to external calendars to see events alongside your tasks:
+
+1. Go to **Settings → Calendar**
+2. Enter the calendar URL (ICS/webcal format)
+3. Give it a name and tap **Add**
+4. External events appear as gray blocks in Day view
 
 ---
 
@@ -327,6 +362,29 @@ Make sure notifications are enabled:
 - **Morning Briefing** — Summary of due today, overdue, and focus tasks
 - **Evening Review** — Prompt to review and wrap up the day
 - Configure times for each
+
+### Calendar
+
+Subscribe to external calendars (ICS/iCal format):
+
+- **Add Calendar** — Enter a name and URL
+- **Enable/Disable** — Toggle visibility of each calendar
+- **Remove** — Delete a subscription
+- **Test** — Verify the calendar loads correctly
+
+### GTD Customization
+
+Customize how Mindwtr works for your GTD workflow:
+
+**Time Estimate Presets:**
+- Choose which time estimates appear in the task editor
+- Options: 5m, 10m, 15m, 30m, 1h, 2h, 3h, 4h, 4h+
+- Default: 10m, 30m, 1h, 2h, 3h, 4h, 4h+
+
+**Task Editor Layout:**
+- Tap a field to toggle visibility (hidden fields still show when they have values)
+- Long-press the drag handle to reorder fields
+- Hidden fields can be revealed with the **More** button in the editor
 
 ### Data & Sync
 

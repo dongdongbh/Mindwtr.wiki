@@ -86,9 +86,9 @@ Go to Settings → Appearance. Choose Light, Dark, or System.
 
 ### How do I sync with my phone?
 
-1. Configure a sync folder in Settings (point to Dropbox, etc.)
-2. Export from mobile to that folder
-3. Click Sync on desktop
+1. Configure a sync folder in Settings (point to Dropbox, Syncthing, etc.)
+2. On mobile, select the sync file in Settings → Data & Sync
+3. Both platforms auto-sync on data changes and when switching apps
 
 See [[Data and Sync]].
 
@@ -137,9 +137,9 @@ In the Inbox, swipe right on a task to mark it as Done. Other views may have dif
 
 ### How do I sync with desktop?
 
-1. Export backup to your sync folder (Google Drive, etc.)
+1. Export backup to your sync folder (Google Drive, Syncthing, etc.)
 2. Select that file in Settings → Data & Sync
-3. Tap Sync to merge data
+3. The app auto-syncs on data changes and when going to background
 
 See [[Data and Sync]].
 

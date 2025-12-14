@@ -50,6 +50,15 @@ Sync directly to a WebDAV server:
 
 ## How Sync Works
 
+### Auto-Sync
+
+Mindwtr automatically syncs in the following situations:
+
+- **On data changes** — 5 seconds after any task/project modification (debounced)
+- **On app focus** — When the app regains focus (throttled to every 30 seconds)
+- **On app blur/background** — When you switch away from the app
+- **On startup** — Shortly after the app launches
+
 ### Merge Strategy
 
 Mindwtr uses **Last-Write-Wins (LWW)** per item:
@@ -124,15 +133,14 @@ Mobile sync requires manually selecting a sync file due to Android/iOS storage r
 3. Navigate to your sync folder
 4. Select the `data.json` file
 
-### 3. Manual Sync
+### 3. Auto-Sync
 
-1. Tap **Sync** to merge data
-2. The app will:
-   - Read the sync file
-   - Merge with local data
-   - Write back to the sync file
+Mobile now syncs automatically:
+- When the app goes to background
+- 5 seconds after data changes
+- When returning to the app (if >30 seconds have passed)
 
-> **Note:** Mobile sync is manual—tap Sync when switching devices.
+You can also tap **Sync** manually anytime in Settings.
 
 ---
 
