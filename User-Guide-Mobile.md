@@ -15,24 +15,23 @@ The mobile app uses tab navigation for main views and a drawer for additional vi
 | Tab            | Description                          |
 | -------------- | ------------------------------------ |
 | 📥 **Inbox**    | Capture and process incoming items   |
-| ▶️ **Next**     | Context-filtered next actions        |
 | 📅 **Agenda**   | Today's focus and upcoming tasks     |
-| 🗓️ **Calendar** | Time-based view with task scheduling |
-| ☰ **Menu**     | Access Board, Review, and more       |
+| ▶️ **Next**     | Context-filtered next actions        |
+| 📁 **Projects** | Multi-step outcomes                  |
+| ☰ **Menu**     | Access Board, Review, Calendar, etc. |
 
-### Drawer Menu
-
-Swipe from the left edge or tap the menu icon to access:
-
-- 🏠 **Main** — Bottom tabs home
-- 📋 **Board** — Kanban board view
-- 📝 **Review** — Task review and status changes
-- 🏷️ **Contexts** — Filter by context
-- ⏳ **Waiting For** — Delegated items
-- 💭 **Someday/Maybe** — Future ideas
-- 📁 **Projects** — Multi-step outcomes
-- 📦 **Archived** — Archived tasks
-- ⚙️ **Settings** — App preferences
+### Menu Tab
+ 
+ Tap the **Menu** tab to access additional views:
+ 
+ - 📋 **Board** — Kanban board view
+ - 🗓️ **Calendar** — Time-based view
+ - 📝 **Review** — Daily review
+ - 🏷️ **Contexts** — Filter by context
+ - ⏳ **Waiting For** — Delegated items
+ - 💭 **Someday/Maybe** — Future ideas
+ - 📦 **Archived** — Archived tasks
+ - ⚙️ **Settings** — App preferences
 
 ---
 

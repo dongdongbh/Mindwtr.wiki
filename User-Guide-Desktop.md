@@ -8,6 +8,14 @@ The desktop app features a sidebar navigation with all GTD views and a main cont
 
 ---
 
+### System Tray
+
+Mindwtr runs in the background to handle auto-sync.
+
+- **Closing the window** minimizes the app to the system tray instead of quitting.
+- **Click the tray icon** to show/hide the window.
+- **Right-click the tray icon** to Quit the application completely.
+
 ## Views
 
 ### 📥 Inbox
@@ -213,22 +221,22 @@ Configure notifications in Settings (coming soon):
 
 ### Task Properties
 
-| Property          | Description                                                      |
-| ----------------- | ---------------------------------------------------------------- |
-| **Status**        | inbox, todo, next, in-progress, waiting, someday, done, archived |
-| **Contexts**      | Location/tool tags (e.g., @home, @work)                          |
-| **Tags**          | Energy/mode tags (e.g., #focused, #lowenergy)                    |
-| **Due Date**      | When the task is due                                             |
-| **Start Date**    | When to start working on it                                      |
-| **Review Date**   | Tickler date for review                                          |
-| **Time Estimate** | 5min, 10min, 15min, 30min, 1hr, 2hr, 3hr, 4hr, 4hr+              |
-| **Recurrence**    | daily, weekly, monthly, yearly                                   |
-| **Checklist**     | Sub-items for multi-step tasks                                   |
-| **Description**   | Markdown-formatted notes with preview                            |
-| **Attachments**   | Files and links attached to the task                             |
-| **Blocked By**    | Tasks that must complete before this one                         |
-| **Location**      | Physical location                                                |
-| **Project**       | Parent project assignment                                        |
+| Property          | Description                                         |
+| ----------------- | --------------------------------------------------- |
+| **Status**        | inbox, next, waiting, someday, done, archived       |
+| **Contexts**      | Location/tool tags (e.g., @home, @work)             |
+| **Tags**          | Energy/mode tags (e.g., #focused, #lowenergy)       |
+| **Due Date**      | When the task is due                                |
+| **Start Date**    | When to start working on it                         |
+| **Review Date**   | Tickler date for review                             |
+| **Time Estimate** | 5min, 10min, 15min, 30min, 1hr, 2hr, 3hr, 4hr, 4hr+ |
+| **Recurrence**    | daily, weekly, monthly, yearly                      |
+| **Checklist**     | Sub-items for multi-step tasks                      |
+| **Description**   | Markdown-formatted notes with preview               |
+| **Attachments**   | Files and links attached to the task                |
+| **Blocked By**    | Tasks that must complete before this one            |
+| **Location**      | Physical location                                   |
+| **Project**       | Parent project assignment                           |
 
 ### Recurring Tasks
 
