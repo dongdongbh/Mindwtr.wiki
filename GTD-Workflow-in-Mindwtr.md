@@ -89,16 +89,14 @@ flowchart TD
 
 ### Task Statuses
 
-| Status        | Meaning                 | View                           |
-| ------------- | ----------------------- | ------------------------------ |
-| `inbox`       | Not yet processed       | Inbox                          |
-| `todo`        | Actionable but not next | Next Actions (promote section) |
-| `next`        | Ready to do next        | Next Actions                   |
-| `in-progress` | Currently working on    | Agenda, Board                  |
-| `waiting`     | Delegated/blocked       | Waiting For                    |
-| `someday`     | Future/maybe            | Someday/Maybe                  |
-| `done`        | Completed               | Done                           |
-| `archived`    | Finished and filed      | Archived                       |
+| Status     | Meaning            | View          |
+| ---------- | ------------------ | ------------- |
+| `inbox`    | Not yet processed  | Inbox         |
+| `next`     | Ready to do next   | Next Actions  |
+| `waiting`  | Delegated/blocked  | Waiting For   |
+| `someday`  | Future/maybe       | Someday/Maybe |
+| `done`     | Completed          | Done          |
+| `archived` | Finished and filed | Archived      |
 
 ### Contexts
 

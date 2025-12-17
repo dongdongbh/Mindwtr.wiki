@@ -71,7 +71,7 @@ Actions that depend on other things being done first are **not next actions**—
 **Where do they go?**
 - In your project support material
 - Tagged or noted as "waiting on X" or "after Y"
-- Reviewed during your weekly review to promote when ready
+- Reviewed during your weekly review to move to Next Actions when ready
 
 > **The Weekly Review is where future actions become next actions.**
 

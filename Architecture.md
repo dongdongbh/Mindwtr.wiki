@@ -159,18 +159,22 @@ apps/mobile/
 ### Navigation
 
 ```
-Drawer Layout
+Drawer/Stack Layout
 ├── Tab Navigator
 │   ├── Inbox
-│   ├── Next Actions
 │   ├── Agenda
-│   └── Review
-├── Projects
-├── Contexts
-├── Waiting For
-├── Someday/Maybe
-├── Archived
-└── Settings
+│   ├── Next Actions
+│   ├── Projects
+│   └── Menu (links to other views)
+├── Other Screens (Stack)
+│   ├── Board
+│   ├── Calendar
+│   ├── Review
+│   ├── Contexts
+│   ├── Waiting For
+│   ├── Someday/Maybe
+│   ├── Archived
+│   └── Settings
 ```
 
 ---
@@ -227,7 +231,7 @@ setStorageAdapter(mobileStorage);
 interface Task {
     id: string;
     title: string;
-    status: TaskStatus;  // inbox | todo | next | waiting | someday | done | archived
+    status: TaskStatus;  // inbox | next | waiting | someday | done | archived
     startTime?: string;
     dueDate?: string;
     recurrence?: string; // daily | weekly | monthly | yearly

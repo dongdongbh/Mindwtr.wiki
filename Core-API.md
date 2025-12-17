@@ -52,9 +52,7 @@ interface Task {
 ```typescript
 type TaskStatus = 
     | 'inbox' 
-    | 'todo' 
     | 'next' 
-    | 'in-progress' 
     | 'waiting' 
     | 'someday' 
     | 'done' 

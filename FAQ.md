@@ -34,12 +34,7 @@ Mindwtr uses file-based sync. You can use any cloud service (Dropbox, Google Dri
 
 Getting Things Done (GTD) is a productivity methodology created by David Allen. It consists of five steps: Capture, Clarify, Organize, Reflect, and Engage. See [[GTD Overview]].
 
-### What's the difference between Todo and Next?
 
-- **Todo** — A task you've decided to do but isn't your immediate priority
-- **Next** — A task you're ready to work on at the next opportunity
-
-Use the Next Actions view to see what you can do right now.
 
 ### How do recurring tasks work?
 
