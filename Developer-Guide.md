@@ -34,6 +34,7 @@ bun mobile:start
 ### Desktop Development
 
 - [Rust](https://rustup.rs/) — Required for Tauri
+- `cargo install tauri-cli`
 
 **Linux (Arch):**
 ```bash

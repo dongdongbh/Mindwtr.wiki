@@ -14,6 +14,7 @@ Change presets in **Settings → Keyboard Shortcuts**.
 | --- | ---------------------------- |
 | `/` | Open global search           |
 | `?` | Show keyboard shortcuts help |
+| `Alt+Shift+A` | Quick add task |
 
 **Go to views** (press `g` then the key):
 
@@ -57,6 +58,7 @@ When a task list is visible:
 | -------- | ---------------------------- |
 | `Ctrl-s` | Open global search           |
 | `Ctrl-h` | Show keyboard shortcuts help |
+| `Alt+Shift+A` | Quick add task |
 
 **Go to views** (use Alt + key):
 
