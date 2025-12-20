@@ -362,6 +362,10 @@ Make sure notifications are enabled:
 - **Evening Review** — Prompt to review and wrap up the day
 - Configure times for each
 
+**Weekly Review:**
+- **Reminders** — Get a weekly notification to start your review
+- **Time/Day** — Customize when you want to review (e.g., Friday at 4 PM)
+
 ### Calendar
 
 Subscribe to external calendars (ICS/iCal format):
@@ -379,6 +383,10 @@ Customize how Mindwtr works for your GTD workflow:
 - Choose which time estimates appear in the task editor
 - Options: 5m, 10m, 15m, 30m, 1h, 2h, 3h, 4h, 4h+
 - Default: 10m, 30m, 1h, 2h, 3h, 4h, 4h+
+
+**Auto-Archive:**
+- Automatically move completed tasks to the Archive after a set number of days (default: 7 days)
+- Set to "Never" to keep completions in the Done list indefinitely
 
 **Task Editor Layout:**
 - Tap a field to toggle visibility (hidden fields still show when they have values)

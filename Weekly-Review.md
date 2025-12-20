@@ -32,7 +32,7 @@ With weekly review:
 
 **Duration:** 30-90 minutes
 
-> **Tip:** Block this time on your calendar as a recurring appointment.
+> **Tip:** You can set a recurring reminder for your Weekly Review in **Settings → Notifications**. Use this to protect your review time.
 
 ---
 

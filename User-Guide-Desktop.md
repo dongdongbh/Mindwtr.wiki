@@ -333,6 +333,14 @@ Access Settings from the sidebar.
 - **Evening Review** — Prompt to review and wrap up the day
 - Configure times (e.g., 9:00 AM, 8:00 PM)
 
+**Weekly Review:**
+- **Reminders** — Get a weekly notification to start your review
+- **Review Day/Time** — Customize when you want to be reminded
+
+### GTD
+- **Auto-Archive** — Automatically move completed tasks to the Archive after a set number of days (default: 7 days)
+- **Time Estimates** — Configure available time estimate presets
+
 ### Data & Sync
 
 **Sync Backend:**

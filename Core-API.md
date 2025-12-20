@@ -89,6 +89,13 @@ interface AppData {
         weekStart?: 'monday' | 'sunday';
         dateFormat?: string;
         keybindingStyle?: 'vim' | 'emacs';
+        gtd?: {
+             // ...
+             autoArchiveDays?: number;
+        };
+        weeklyReviewEnabled?: boolean;
+        weeklyReviewDay?: number; // 0 = Sunday
+        weeklyReviewTime?: string; // HH:mm
     };
 }
 ```
@@ -190,7 +197,7 @@ await moveTask(taskId, 'next');
 Create a new project.
 
 ```typescript
-await addProject(title: string, color: string);
+await addProject(title: string, color: string, initialProps?: Partial<Project>);
 
 // Example
 await addProject('Home Renovation', '#3B82F6');
