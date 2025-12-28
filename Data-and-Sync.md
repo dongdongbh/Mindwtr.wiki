@@ -12,9 +12,17 @@ Data is stored as a JSON file:
 
 | Platform    | Location                                          |
 | ----------- | ------------------------------------------------- |
-| **Linux**   | `~/.config/mindwtr/data.json`                     |
+| **Linux**   | `~/.local/share/mindwtr/data.json`                |
 | **Windows** | `%APPDATA%/mindwtr/data.json`                     |
 | **macOS**   | `~/Library/Application Support/mindwtr/data.json` |
+
+Config is stored separately:
+
+| Platform    | Location                                      |
+| ----------- | --------------------------------------------- |
+| **Linux**   | `~/.config/mindwtr/config.toml`               |
+| **Windows** | `%APPDATA%/mindwtr/config.toml`               |
+| **macOS**   | `~/Library/Application Support/mindwtr/config.toml` |
 
 ### Mobile
 
@@ -24,7 +32,7 @@ Data is stored in the app's internal storage using AsyncStorage.
 
 ## Sync Backends
 
-Mindwtr supports two sync backends:
+Mindwtr supports three sync backends:
 
 ### File Sync
 
@@ -196,7 +204,11 @@ The same workflow applies. Avoid editing on multiple devices simultaneously to p
    - Is Dropbox/Google Drive running?
    - Is the file synced across devices?
 
-3. **Manual sync**
+3. **Temporary file errors**
+   - If a sync service is mid‑write (e.g., Syncthing), the JSON can be temporarily invalid.
+   - Wait a moment and sync again.
+
+4. **Manual sync**
    - Click Sync Now (desktop) or Sync (mobile)
    - Check for any error messages
 

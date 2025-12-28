@@ -71,6 +71,7 @@ Mindwtr supports natural language quick-add. Type directly in the task input:
 - Learn about [[GTD Overview]]
 - Explore the [[User Guide Desktop]] or [[User Guide Mobile]]
 - Set up [[Data and Sync]]
+- Enable [[AI Assistant]] (optional)
 
 ---
 

@@ -20,6 +20,7 @@
 ### Getting Started
 - [[Getting Started]] — Quick installation and first steps
 - [[FAQ]] — Frequently asked questions
+- [[Roadmap]] — Feature phases and status
 
 ### User Guides
 - [[User Guide Desktop]] — Complete desktop app documentation
@@ -37,6 +38,9 @@
 
 ### Data & Sync
 - [[Data and Sync]] — Storage locations and sync setup
+- [[Calendar Integration]] — External calendars (ICS)
+- [[AI Assistant]] — Optional BYOK assistant
+- [[Reusable Lists]] — Templates and checklist reset
 
 ### Developer Documentation
 - [[Developer Guide]] — Development setup and overview
@@ -52,6 +56,7 @@
 | --------------------- | -------------------------------------------------- |
 | 📥 **Inbox**           | Capture everything with quick-add                  |
 | ▶️ **Next Actions**    | Context-filtered actionable tasks                  |
+| 🧭 **Agenda**          | Daily focus and time-based overview                |
 | 📁 **Projects**        | Multi-step outcomes with sequential/parallel modes |
 | 🏷️ **Contexts**        | @home, @work, @errands, #focused, #lowenergy       |
 | ⏳ **Waiting For**     | Track delegated items                              |
@@ -60,6 +65,12 @@
 | 📋 **Weekly Review**   | Guided GTD review wizard                           |
 | 🔁 **Recurring Tasks** | Daily, weekly, monthly, yearly                     |
 | 🔄 **File-based Sync** | Dropbox, Syncthing, Google Drive                   |
+| ☁️ **Cloud Sync**      | Self-hosted cloud backend                          |
+| 🤖 **AI Assistant**    | Clarify, break down, review (optional)             |
+| 🧩 **Copilot**         | Context/tag/time suggestions while typing          |
+| ♻️ **Reusable Lists**  | Duplicate or reset checklists                      |
+| 📲 **Android Widget**  | Home screen focus/next widget                      |
+| 🌐 **Web App (PWA)**   | Offline-capable browser version                    |
 | 🌍 **i18n**            | English and Chinese                                |
 | 🖥️ **Cross-Platform**  | Desktop (Tauri) + Mobile (React Native)            |
 

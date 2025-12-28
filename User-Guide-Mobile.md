@@ -15,18 +15,18 @@ The mobile app uses tab navigation for main views and a drawer for additional vi
 | Tab            | Description                          |
 | -------------- | ------------------------------------ |
 | 📥 **Inbox**    | Capture and process incoming items   |
-| 📅 **Agenda**   | Today's focus and upcoming tasks     |
 | ▶️ **Next**     | Context-filtered next actions        |
+| 🧭 **Agenda**   | Daily focus and upcoming tasks       |
 | 📁 **Projects** | Multi-step outcomes                  |
 | ☰ **Menu**     | Access Board, Review, Calendar, etc. |
 
 ### Menu Tab
  
- Tap the **Menu** tab to access additional views:
+Tap the **Menu** tab to access additional views:
  
  - 📋 **Board** — Kanban board view
  - 🗓️ **Calendar** — Time-based view
- - 📝 **Review** — Daily review
+ - 📝 **Review** — Daily + weekly review
  - 🏷️ **Contexts** — Filter by context
  - ⏳ **Waiting For** — Delegated items
  - 💭 **Someday/Maybe** — Future ideas
@@ -88,12 +88,12 @@ Great for:
 
 ### Home Widget
 
-Add the Mindwtr widget to your home screen for one-tap capture:
+Add the Mindwtr widget to your home screen for quick access:
 
 1. Long-press on your home screen
 2. Select **Widgets**
 3. Find and add the **Mindwtr** widget
-4. Tap the widget to quickly add a task
+4. Tap the widget to open quick capture or view focus items
 
 ### Quick-Add Syntax
 
@@ -195,6 +195,53 @@ Review your tasks and update their status.
 - Quickly mark tasks as done
 - Navigate between tasks
 - **Select mode**: Batch select tasks and share them
+
+---
+
+## Task Editor (Task + View)
+
+The task editor has two modes:
+
+- **Task** — edit fields, checklists, dates, tags, contexts
+- **View** — clean read-only summary with tappable checklist
+
+Swipe left/right to switch between **Task** and **View**.
+
+Checklist-first tasks default to View mode for faster checking.
+
+---
+
+## AI Assistant (Optional)
+
+Enable in **Settings → AI assistant**:
+
+- **Clarify** — turn vague tasks into concrete next actions
+- **Break down** — generate checklist steps for big tasks
+- **Review analysis** — highlight stale tasks during review
+- **Copilot** — context/tag/time suggestions while typing
+
+AI is optional and only runs when you request it.
+
+---
+
+## Reusable Lists
+
+Use checklists as templates:
+
+- **Duplicate task** — copy a master list (packing, travel prep)
+- **Reset checklist** — uncheck everything for reuse (groceries)
+
+---
+
+## Calendar Integration
+
+Mindwtr can overlay external calendars (ICS subscriptions) in the Calendar view:
+
+1. Go to **Settings → Calendar**
+2. Add your **ICS URL**
+3. Refresh to fetch events
+
+External events are view‑only and are not synced.
 
 ---
 

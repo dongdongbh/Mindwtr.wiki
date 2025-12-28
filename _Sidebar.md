@@ -5,6 +5,7 @@
 **Getting Started**
 * [[Getting Started]]
 * [[FAQ]]
+* [[Roadmap]]
 
 ---
 
@@ -31,6 +32,9 @@
 * [[Cloud Sync]]
 * [[Local API]]
 * [[Web App PWA]]
+* [[Calendar Integration]]
+* [[AI Assistant]]
+* [[Reusable Lists]]
 
 ---
 

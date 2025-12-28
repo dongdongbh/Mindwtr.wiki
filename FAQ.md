@@ -17,14 +17,16 @@ Yes! Mindwtr is open source and free to use under the MIT license.
 ### Where is my data stored?
 
 All data is stored locally on your device:
-- **Desktop:** `~/.config/mindwtr/data.json` (Linux), `%APPDATA%/mindwtr/` (Windows), `~/Library/Application Support/mindwtr/` (macOS)
+- **Desktop data (Linux):** `~/.local/share/mindwtr/data.json`
+- **Desktop config (Linux):** `~/.config/mindwtr/config.toml`
+- **Windows/macOS:** `%APPDATA%/mindwtr/` or `~/Library/Application Support/mindwtr/`
 - **Mobile:** Internal app storage
 
 See [[Data and Sync]] for details.
 
 ### Is there cloud sync?
 
-Mindwtr uses file-based sync. You can use any cloud service (Dropbox, Google Drive, Syncthing) to sync the data file between devices. See [[Data and Sync]].
+Mindwtr supports File Sync, WebDAV, and optional Cloud Sync. See [[Data and Sync]].
 
 ---
 
@@ -124,7 +126,12 @@ Use the **share sheet**! When viewing content in any app (browser, email, notes)
 
 ### Is there a widget?
 
-Yes! Add the Mindwtr widget to your home screen for quick capture without opening the app.
+Yes! Add the Mindwtr widget to your home screen for quick capture and focus items.
+
+### Is the AI assistant required?
+
+No. The AI assistant is optional and off by default. Mindwtr works fully without it.
+When enabled, it uses your own API key (BYOK). See [[AI Assistant]].
 
 ### How do swipe actions work?
 

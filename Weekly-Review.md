@@ -119,6 +119,18 @@ Review each inbox item:
 
 ---
 
+## Optional AI Review
+
+If enabled, Mindwtr can analyze stale tasks during review and suggest:
+- Move to Someday/Maybe
+- Archive
+- Break down
+- Keep
+
+You always choose which suggestions to apply.
+
+---
+
 ## Detailed Review Checklist
 
 ### Get Clear

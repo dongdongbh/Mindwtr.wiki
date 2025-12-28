@@ -40,7 +40,6 @@ Context-filtered list of actionable tasks.
 Your daily focus dashboard showing:
 
 - **Today's Focus** — Up to 3 starred priority tasks
-- **In Progress** — Currently active tasks
 - **Overdue** — Past due items
 - **Due Today** — Tasks due today
 - **Review Due** — Items with tickler dates
@@ -80,8 +79,10 @@ Time-based view of tasks with due dates or start times.
 
 Kanban-style drag-and-drop board with columns:
 
+- **Inbox** — Unprocessed items
 - **Next Actions** — Ready to work on
-- **In Progress** — Currently active
+- **Waiting For** — Delegated items
+- **Someday/Maybe** — Deferred items
 - **Done** — Completed tasks
 
 ### ✅ Done
@@ -103,6 +104,35 @@ Guided GTD review wizard with steps:
 5. Review Someday/Maybe
 
 See [[Weekly Review]] for detailed guidance.
+
+---
+
+## AI Assistant (Optional)
+
+Enable in **Settings → AI assistant**:
+
+- **Clarify** — turn vague tasks into concrete next actions
+- **Break down** — generate checklist steps for big tasks
+- **Review analysis** — highlight stale tasks during review
+- **Copilot** — context/tag/time suggestions while typing
+
+AI is optional and only runs when you request it.
+
+---
+
+## Reusable Lists
+
+Use checklists as templates:
+
+- **Duplicate task** — copy a master list (packing, travel prep)
+- **Reset checklist** — uncheck everything for reuse (groceries)
+
+---
+
+## Calendar Integration
+
+Mindwtr can overlay external calendars (ICS subscriptions) in the Calendar view.
+Add an **ICS URL** in **Settings → Calendar**.
 
 ### 🔍 Global Search
 
