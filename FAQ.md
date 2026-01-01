@@ -42,6 +42,26 @@ Getting Things Done (GTD) is a productivity methodology created by David Allen. 
 
 When you complete a recurring task, Mindwtr automatically creates the next instance with updated dates. If a due date is set, the next occurrence is calculated from that due date; otherwise it uses the completion time. Set recurrence in the task editor (daily, weekly, monthly, yearly).
 
+### How do I collect logs for a bug report?
+
+Logging is off by default. Enable it only when you want to report a bug.
+
+**Desktop (Tauri):**
+1. Go to **Settings → Sync → Diagnostics**.
+2. Enable **Debug logging**.
+3. Reproduce the issue.
+4. Copy the **Log file** path and attach the file to your GitHub issue.
+
+Linux log location (default): `~/.local/share/mindwtr/logs/mindwtr.log`
+
+**Mobile:**
+1. Go to **Settings → Data & Sync → Diagnostics**.
+2. Enable **Debug logging**.
+3. Reproduce the issue.
+4. Tap **Share log** and attach it to your GitHub issue.
+
+Logs are local-only and redact common credentials (passwords/tokens) before writing.
+
 ### Can I use natural language to add tasks?
 
 Yes! Mindwtr supports quick-add syntax:
