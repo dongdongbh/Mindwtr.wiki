@@ -340,6 +340,10 @@ const nextTask = createNextRecurringTask(
 // Returns Task | null
 ```
 
+Behavior notes:
+- If `task.dueDate` is set, the next occurrence is calculated from that due date.
+- Otherwise, the next occurrence is calculated from `completedAtIso`.
+
 ### isRecurrenceRule
 
 Check if a value is a valid recurrence rule.

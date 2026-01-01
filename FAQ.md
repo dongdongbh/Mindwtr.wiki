@@ -40,7 +40,7 @@ Getting Things Done (GTD) is a productivity methodology created by David Allen. 
 
 ### How do recurring tasks work?
 
-When you complete a recurring task, Mindwtr automatically creates the next instance with updated dates. Set recurrence in the task editor (daily, weekly, monthly, yearly).
+When you complete a recurring task, Mindwtr automatically creates the next instance with updated dates. If a due date is set, the next occurrence is calculated from that due date; otherwise it uses the completion time. Set recurrence in the task editor (daily, weekly, monthly, yearly).
 
 ### Can I use natural language to add tasks?
 
