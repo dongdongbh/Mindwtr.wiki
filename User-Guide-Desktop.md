@@ -8,6 +8,13 @@ The desktop app features a sidebar navigation with all GTD views and a main cont
 
 ---
 
+## Focus Mode
+
+Use Focus Mode to hide the sidebar and keep the list centered (800px max width).
+
+- Toggle with **Ctrl+\\** (Windows/Linux) or **Cmd+\\** (macOS)
+- Great for deep work or reviews
+
 ### System Tray
 
 Mindwtr runs in the background to handle auto-sync.
@@ -51,6 +58,7 @@ Multi-step outcomes containing related tasks.
 
 - **Sequential mode** — Only first incomplete task shows in Next Actions
 - **Parallel mode** — All tasks show in Next Actions
+- **Status** — Active, Waiting, Someday, Archived
 - **Support notes** — Add planning notes and reference material
 - **Review date** — Set tickler dates for project review
 - **Complete/Archive** — Mark projects as done or archive them
@@ -126,6 +134,14 @@ Use checklists as templates:
 
 - **Duplicate task** — copy a master list (packing, travel prep)
 - **Reset checklist** — uncheck everything for reuse (groceries)
+
+---
+
+## Task Editor (View + Edit)
+
+- Click a task to open a **read-only view** of all details.
+- Press **Edit** (or `e`) to switch to edit mode.
+- The editor starts minimal. Use **More options** to reveal advanced fields.
 
 ---
 

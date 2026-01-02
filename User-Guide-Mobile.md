@@ -72,6 +72,8 @@ Save frequently used searches:
 
 Mindwtr offers multiple ways to capture tasks quickly on mobile.
 
+The capture screen is input-first. The syntax help is tucked behind a small “?” toggle to keep the interface clean.
+
 ### Share Sheet
 
 Capture tasks from any app using the share sheet:
@@ -185,6 +187,11 @@ Your daily focus dashboard.
 - Tap the star icon on any task to add to Today's Focus (max 3)
 - Starred tasks appear at the top for visibility
 
+### Zen Mode
+
+- Toggle **Zen Mode** to focus only on the top 3 tasks due today
+- Overdue and other sections are hidden while Zen Mode is on
+
 ---
 
 ## Review
@@ -208,6 +215,8 @@ The task editor has two modes:
 Swipe left/right to switch between **Task** and **View**.
 
 Checklist-first tasks default to View mode for faster checking.
+
+The editor starts minimal. Tap **More options** to reveal advanced fields; any field with existing content stays visible.
 
 ---
 

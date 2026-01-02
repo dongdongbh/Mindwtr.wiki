@@ -30,7 +30,10 @@ interface Task {
     status: TaskStatus;            // Current status
     startTime?: string;            // ISO date string
     dueDate?: string;              // ISO date string
-    recurrence?: string;           // 'daily' | 'weekly' | 'monthly' | 'yearly'
+    recurrence?: string | {        // 'daily' | 'weekly' | 'monthly' | 'yearly'
+        rule: string;
+        strategy?: 'strict' | 'fluid';
+    };
     tags: string[];                // e.g., ['#focused']
     contexts: string[];            // e.g., ['@home', '@work']
     checklist?: ChecklistItem[];   // Sub-items
@@ -38,6 +41,7 @@ interface Task {
     location?: string;             // Physical location
     projectId?: string;            // Parent project ID
     isFocusedToday?: boolean;      // Today's priority
+    pushCount?: number;            // Number of times due date was pushed later
     timeEstimate?: TimeEstimate;   // '5min' | '15min' | '30min' | '1hr' | '2hr+'
     reviewAt?: string;             // Tickler date
     completedAt?: string;          // When completed
@@ -65,7 +69,7 @@ type TaskStatus =
 interface Project {
     id: string;
     title: string;
-    status: 'active' | 'completed' | 'archived';
+    status: 'active' | 'someday' | 'waiting' | 'archived';
     color: string;                 // Hex color code
     isSequential?: boolean;        // Show only first task in Next Actions
     isFocused?: boolean;           // Priority project (max 5)
@@ -341,8 +345,8 @@ const nextTask = createNextRecurringTask(
 ```
 
 Behavior notes:
-- If `task.dueDate` is set, the next occurrence is calculated from that due date.
-- Otherwise, the next occurrence is calculated from `completedAtIso`.
+- **Strict recurrence** (default): if `task.dueDate` is set, the next occurrence is calculated from that due date.
+- **Fluid recurrence**: the next occurrence is calculated from `completedAtIso` (or "now") instead of the previous due date.
 
 ### isRecurrenceRule
 
