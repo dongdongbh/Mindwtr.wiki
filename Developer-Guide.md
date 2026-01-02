@@ -200,7 +200,7 @@ bun run build
 
 ```bash
 cd apps/mobile
-npx eas-cli build --platform android --profile preview --local
+ARCHS=arm64-v8a bash ./scripts/android_build.sh
 ```
 
 See [[Mobile Installation]] for detailed build instructions.

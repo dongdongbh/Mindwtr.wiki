@@ -268,6 +268,8 @@ Configure notifications in Settings (coming soon):
 | **Location**      | Physical location                                   |
 | **Project**       | Parent project assignment                           |
 
+**Attachments:** The **Add link** field accepts both URLs and local file paths (e.g., `/home/user/doc.pdf`, `C:\Users\you\file.txt`, or `file://...`).
+
 ### Recurring Tasks
 
 When you complete a recurring task, Mindwtr automatically creates the next instance with updated dates.
