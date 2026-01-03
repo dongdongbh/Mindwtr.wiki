@@ -222,7 +222,7 @@ The editor starts minimal. Tap **More options** to reveal advanced fields; any f
 
 ## AI Assistant (Optional)
 
-Enable in **Settings → AI assistant**:
+Enable in **Settings → Advanced → AI assistant**:
 
 - **Clarify** — turn vague tasks into concrete next actions
 - **Break down** — generate checklist steps for big tasks
@@ -246,7 +246,7 @@ Use checklists as templates:
 
 Mindwtr can overlay external calendars (ICS subscriptions) in the Calendar view:
 
-1. Go to **Settings → Calendar**
+1. Go to **Settings → Advanced → Calendar**
 2. Add your **ICS URL**
 3. Refresh to fetch events
 
@@ -280,7 +280,7 @@ Time-based view with scheduling capabilities.
 
 Subscribe to external calendars to see events alongside your tasks:
 
-1. Go to **Settings → Calendar**
+1. Go to **Settings → Advanced → Calendar**
 2. Enter the calendar URL (ICS/webcal format)
 3. Give it a name and tap **Add**
 4. External events appear as gray blocks in Day view
@@ -397,16 +397,10 @@ Make sure notifications are enabled:
 
 ## Settings
 
-### Appearance
+### General
 
-- **System Theme** — Follow device settings
-- **Light/Dark** — Manual theme selection
-- **Accent Color** — Customize button and highlight colors
-
-### Language
-
-- English
-- Chinese (中文)
+- **Appearance** — System, Light, or Dark
+- **Language** — English, Chinese (中文)
 
 ### Notifications
 
@@ -422,18 +416,13 @@ Make sure notifications are enabled:
 - **Reminders** — Get a weekly notification to start your review
 - **Time/Day** — Customize when you want to review (e.g., Friday at 4 PM)
 
-### Calendar
-
-Subscribe to external calendars (ICS/iCal format):
-
-- **Add Calendar** — Enter a name and URL
-- **Enable/Disable** — Toggle visibility of each calendar
-- **Remove** — Delete a subscription
-- **Test** — Verify the calendar loads correctly
-
-### GTD Customization
+### GTD
 
 Customize how Mindwtr works for your GTD workflow:
+
+**Features (Optional):**
+- **Priorities** — Show a priority flag on tasks
+- **Time Estimates** — Add a duration field for time blocking
 
 **Time Estimate Presets:**
 - Choose which time estimates appear in the task editor
@@ -461,6 +450,17 @@ See [[Data and Sync]] for sync setup.
 - **Sync** — Manually trigger sync
 - **Last sync status** — View when data was last synced
 - **Export Backup** — Save data to a file
+
+### Advanced
+
+**AI Assistant:**
+- Optional BYOK assistant for clarifying and breaking down tasks
+
+**Calendar (ICS/iCal):**
+- **Add Calendar** — Enter a name and URL
+- **Enable/Disable** — Toggle visibility of each calendar
+- **Remove** — Delete a subscription
+- **Test** — Verify the calendar loads correctly
 
 ### About
 

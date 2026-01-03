@@ -361,15 +361,10 @@ See [[Desktop Keyboard Shortcuts]] for the complete list.
 
 Access Settings from the sidebar.
 
-### Appearance
-- **Theme**: Light, Dark, or System
-- **Accent Color**: Customize button and highlight colors
-
-### Language
-- English, Chinese (中文)
-
-### Keyboard Shortcuts
-- Vim or Emacs preset
+### General
+- **Appearance**: Light, Dark, or System
+- **Language**: English, Chinese (中文)
+- **Keyboard Shortcuts**: Vim or Emacs preset
 
 ### Notifications
 
@@ -387,7 +382,10 @@ Access Settings from the sidebar.
 
 ### GTD
 - **Auto-Archive** — Automatically move completed tasks to the Archive after a set number of days (default: 7 days)
-- **Time Estimates** — Configure available time estimate presets
+- **Features** — Optional signals you can enable when needed:
+  - **Priorities** — Show a priority flag on tasks
+  - **Time Estimates** — Add a duration field for time blocking
+- **Task Editor Layout** — Choose which fields are shown by default and reorder them
 
 ### Data & Sync
 
