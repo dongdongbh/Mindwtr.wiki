@@ -48,6 +48,21 @@ Sync via a shared JSON file with any folder-based sync service:
 - iCloud Drive
 - Any network folder
 
+#### OneDrive on Android (Recommended Setup)
+
+Android’s official OneDrive app does **not** keep a local folder in continuous two‑way sync.
+To use OneDrive reliably with Mindwtr on Android, install a “bridge” app:
+
+- **OneSync (Autosync for OneDrive)**
+- **FolderSync**
+
+Then:
+1. Create a OneDrive folder for Mindwtr (on desktop).
+2. Use the bridge app to sync that folder to a local folder on Android.
+3. In Mindwtr, select the local `data.json` file in **Settings → Data & Sync**.
+
+This matches how other local‑first apps (like Obsidian) support OneDrive on Android.
+
 ### WebDAV Sync
 
 Sync directly to a WebDAV server:

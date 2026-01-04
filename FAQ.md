@@ -28,6 +28,38 @@ See [[Data and Sync]] for details.
 
 Mindwtr supports File Sync, WebDAV, and optional Cloud Sync. See [[Data and Sync]].
 
+### How do I sync with OneDrive (especially on Android)?
+
+Mindwtr already works with OneDrive **via file sync**:
+
+- **Windows/macOS:** Put your Mindwtr `data.json` inside your OneDrive folder. OneDrive handles the sync automatically.
+- **Android:** The official OneDrive app does **not** provide true two‑way folder sync.  
+  Use a helper “bridge” app such as **OneSync (Autosync for OneDrive)** or **FolderSync** to keep a local folder synced.  
+  Then point Mindwtr to that local `data.json` file in **Settings → Data & Sync**.
+
+This is the same approach used by local‑first apps like Obsidian.
+
+### Why doesn’t Mindwtr have a “Sign in with OneDrive / Google Drive” button?
+
+Mindwtr is local‑first and offline‑first. Native cloud integrations require OAuth flows, token storage, and long‑term maintenance.
+They also create strong pressure to add *every* provider (Drive, OneDrive, Dropbox, etc.).
+
+File sync keeps your data in your control and avoids a large maintenance and security burden.
+
+### Can Mindwtr integrate with email (Gmail/Outlook) or accept forwarded emails?
+
+Not directly. Building a full email client requires:
+
+- OAuth access to Gmail/Outlook (which now requires costly security audits)
+- Robust MIME/HTML parsing and attachment handling
+- Ongoing maintenance across providers
+
+**Current alternatives:**
+- **Desktop:** Paste `message://` or mail links in a task, or drag an email into a task note in clients that support it.
+- **Mobile:** Use the share sheet to send selected email content into Mindwtr.
+
+Mindwtr does **not** offer an `add@mindwtr.com` inbox because that would require a central server to receive and store your email.
+
 ---
 
 ## Features
