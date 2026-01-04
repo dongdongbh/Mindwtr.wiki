@@ -12,6 +12,7 @@ Mindwtr includes an optional AI assistant to help clarify tasks, break them down
 
 - **OpenAI**
 - **Google Gemini**
+- **Anthropic (Claude)**
 
 Configure in **Settings → AI assistant**:
 
@@ -20,6 +21,7 @@ Configure in **Settings → AI assistant**:
 - Model
 - API key (stored locally only)
 - Reasoning effort / thinking budget (provider-dependent)
+- Optional **“Enable thinking”** toggle for Claude/Gemini (adds extended reasoning)
 
 ## Features
 
@@ -48,4 +50,3 @@ Copilot never applies changes without your approval.
 
 - AI is **optional** — Mindwtr works fully without it.
 - Responses are parsed as structured JSON; if parsing fails, no changes are applied.
-

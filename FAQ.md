@@ -14,6 +14,24 @@ Mindwtr is a cross-platform Getting Things Done (GTD) productivity app that help
 
 Yes! Mindwtr is open source and free to use under the MIT license.
 
+### What languages are supported?
+
+Mindwtr currently supports:
+
+- English
+- 中文
+- Español
+- Deutsch
+- 日本語
+- हिन्दी
+- العربية
+- Русский
+- Français
+- Português
+- 한국어
+- Italiano
+- Türkçe
+
 ### Where is my data stored?
 
 All data is stored locally on your device:
