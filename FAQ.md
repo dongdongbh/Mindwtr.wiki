@@ -166,7 +166,7 @@ This clears the quarantine flag. The app is not notarized with Apple.
 ### Which platforms are supported?
 
 - **Android:** Full support via APK download
-- **iOS:** Limited support (build from source or TestFlight in future)
+- **iOS:** iOS builds require an Apple Developer account ($99/year). Currently available as simulator builds only. If you want iOS builds, please consider [sponsoring the developer](https://github.com/sponsors/dongdongbh) so we can fund the Apple Developer account.
 
 ### How do I install on Android?
 
