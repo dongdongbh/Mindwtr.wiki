@@ -59,6 +59,8 @@ Multi-step outcomes containing related tasks.
 - **Sequential mode** — Only first incomplete task shows in Next Actions
 - **Parallel mode** — All tasks show in Next Actions
 - **Status** — Active, Waiting, Someday, Archived
+- **Areas of Focus** — Group projects by higher-level areas (e.g., Work, Health)
+- **Project tags** — Tag projects and filter by tag
 - **Support notes** — Add planning notes and reference material
 - **Review date** — Set tickler dates for project review
 - **Complete/Archive** — Mark projects as done or archive them

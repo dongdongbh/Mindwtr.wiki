@@ -8,13 +8,13 @@ Mindwtr stores data locally and supports multiple synchronization options betwee
 
 ### Desktop
 
-Data is stored as a JSON file:
+Data is stored in a local SQLite database, with a JSON sync/backup file:
 
-| Platform    | Location                                          |
-| ----------- | ------------------------------------------------- |
-| **Linux**   | `~/.local/share/mindwtr/data.json`                |
-| **Windows** | `%APPDATA%/mindwtr/data.json`                     |
-| **macOS**   | `~/Library/Application Support/mindwtr/data.json` |
+| Platform    | Database (SQLite)                                  | JSON (sync/backup)                                     |
+| ----------- | -------------------------------------------------- | ------------------------------------------------------ |
+| **Linux**   | `~/.local/share/mindwtr/mindwtr.db`                 | `~/.local/share/mindwtr/data.json`                     |
+| **Windows** | `%APPDATA%/mindwtr/mindwtr.db`                      | `%APPDATA%/mindwtr/data.json`                          |
+| **macOS**   | `~/Library/Application Support/mindwtr/mindwtr.db`  | `~/Library/Application Support/mindwtr/data.json`      |
 
 Config is stored separately:
 
@@ -26,13 +26,16 @@ Config is stored separately:
 
 ### Mobile
 
-Data is stored in the app's internal storage using AsyncStorage.
+Data is stored in a local SQLite database, with a JSON sync/backup file:
+
+- **SQLite DB**: `mindwtr.db`
+- **JSON backup**: `data.json`
 
 ---
 
 ## Sync Backends
 
-Mindwtr supports three sync backends:
+Mindwtr supports two sync backends:
 
 ### File Sync
 
@@ -100,30 +103,6 @@ Mindwtr will automatically sync on startup and when data changes.
 > **Tip:** For Nextcloud, the URL format is:
 > `https://your-server.com/remote.php/dav/files/USERNAME/path/to/data.json`
 
-### Cloud Sync
-
-Sync to a self-hosted Mindwtr cloud server:
-
-1. Open **Settings → Data & Sync**
-2. Set **Sync Backend** to **Cloud**
-3. Enter your cloud server details:
-   - **URL** — Server endpoint (e.g., `https://your-server.com/v1/data`)
-   - **Token** — Bearer token for authentication
-4. Click **Save**
-
-**Running your own cloud server:**
-
-```bash
-# From monorepo root
-bun run --filter mindwtr-cloud dev -- --port 8787
-
-# Server stores data in ./data/<token-hash>.json
-```
-
-See [[Developer Guide]] for more details on self-hosting.
-
----
-
 ## Mobile Sync Setup
 
 Mobile sync requires manually selecting a sync file due to Android/iOS storage restrictions.
@@ -149,6 +128,17 @@ Mobile now syncs automatically:
 - When returning to the app (if >30 seconds have passed)
 
 You can also tap **Sync** manually anytime in Settings.
+
+---
+
+## SQLite + JSON Sync Bridge
+
+Mindwtr uses SQLite as the primary local store. When sync is enabled, it keeps a JSON file in sync:
+
+- **Outgoing**: SQLite changes are exported to `data.json` (debounced).
+- **Incoming**: External changes to `data.json` are imported back into SQLite.
+
+This preserves Dropbox/Syncthing/WebDAV workflows while improving speed and data safety.
 
 ---
 
@@ -259,8 +249,19 @@ The `data.json` file structure:
       "title": "Project name",
       "status": "active",
       "color": "#3B82F6",
+      "areaId": "area-uuid",
+      "tagIds": ["#client", "#feature"],
       "createdAt": "2025-01-01T10:00:00Z",
       "updatedAt": "2025-01-10T15:30:00Z"
+    }
+  ],
+  "areas": [
+    {
+      "id": "uuid",
+      "name": "Research",
+      "color": "#3B82F6",
+      "icon": "🔬",
+      "order": 0
     }
   ],
   "settings": {

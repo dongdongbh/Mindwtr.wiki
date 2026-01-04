@@ -44,6 +44,7 @@ When a task list is visible:
 | `gg` | Jump to top                   |
 | `G`  | Jump to bottom                |
 | `e`  | Edit selected task            |
+| `Esc` | Cancel edit                  |
 | `x`  | Toggle done for selected task |
 | `dd` | Delete selected task          |
 | `o`  | Focus add-task input          |
@@ -84,6 +85,7 @@ When a task list is visible:
 | `Ctrl-n` | Move selection down  |
 | `Ctrl-p` | Move selection up    |
 | `Ctrl-e` | Edit selected task   |
+| `Esc`    | Cancel edit          |
 | `Ctrl-t` | Toggle done          |
 | `Ctrl-d` | Delete selected task |
 | `Ctrl-o` | Focus add-task input |

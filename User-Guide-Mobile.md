@@ -302,6 +302,8 @@ Manage multi-step outcomes.
 - View all tasks in the project
 - Add new tasks
 - Edit project settings (name, color, notes)
+- Assign **Area of Focus** (e.g., Work, Personal)
+- Add **Project tags** for filtering
 - Set sequential or parallel mode
 - Set review date
 - Complete or archive the project

@@ -68,20 +68,21 @@ Mindwtr is **simple by default and powerful when needed**. We focus on reducing 
 | ▶️ **Next Actions**    | Context-filtered actionable tasks                  |
 | 🧭 **Agenda**          | Daily focus and time-based overview                |
 | 📁 **Projects**        | Multi-step outcomes with sequential/parallel modes |
+| 🧭 **Areas of Focus**  | Group projects by higher-level areas               |
+| 🏷️ **Project Tags**    | Tag and filter projects                            |
 | 🏷️ **Contexts**        | @home, @work, @errands, #focused, #lowenergy       |
 | ⏳ **Waiting For**     | Track delegated items                              |
 | 💭 **Someday/Maybe**   | Incubate future ideas                              |
 | 📅 **Calendar**        | Time-based task planning                           |
 | 📋 **Weekly Review**   | Guided GTD review wizard                           |
-| 🔁 **Recurring Tasks** | Daily, weekly, monthly, yearly                     |
+| 🔁 **Recurring Tasks** | Daily/weekly/monthly + custom weekdays             |
 | 🔄 **File-based Sync** | Dropbox, Syncthing, Google Drive                   |
-| ☁️ **Cloud Sync**      | Self-hosted cloud backend                          |
 | 🤖 **AI Assistant**    | Clarify, break down, review (optional)             |
 | 🧩 **Copilot**         | Context/tag/time suggestions while typing          |
 | ♻️ **Reusable Lists**  | Duplicate or reset checklists                      |
 | 📲 **Android Widget**  | Home screen focus/next widget                      |
 | 🌐 **Web App (PWA)**   | Offline-capable browser version                    |
-| 🌍 **i18n**            | English and Chinese                                |
+| 🌍 **i18n**            | EN, 中文, ES, HI, AR, DE, RU, JA, FR, PT, KO, IT, TR |
 | 🖥️ **Cross-Platform**  | Desktop (Tauri) + Mobile (React Native)            |
 
 ---
