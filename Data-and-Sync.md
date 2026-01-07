@@ -117,6 +117,8 @@ Mindwtr will automatically sync on startup and when data changes.
 
 > **Tip:** For Nextcloud, the URL format is:
 > `https://your-server.com/remote.php/dav/files/USERNAME/path/to/data.json`
+>
+> URLs with explicit ports are supported (e.g., `https://example.com:5000/mindwtr/data.json`).
 
 ## Mobile Sync Setup
 

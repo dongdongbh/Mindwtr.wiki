@@ -37,4 +37,4 @@ Events are cached on-device and are not synced via Mindwtr sync.
 
 - Calendar does **not** create new tasks.
 - External calendars are **read-only** inside Mindwtr.
-
+- Recurring events with `RRULE:...;COUNT=...` stop after their original count. If you previously saw very old recurring events, re-import after updating to v0.4.9+.
