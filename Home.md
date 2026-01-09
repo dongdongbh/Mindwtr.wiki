@@ -30,7 +30,6 @@ Mindwtr is **simple by default and powerful when needed**. We focus on reducing 
 ### Getting Started
 - [[Getting Started]] — Quick installation and first steps
 - [[FAQ]] — Frequently asked questions
-- [[Roadmap]] — Feature phases and status
 
 ### User Guides
 - [[User Guide Desktop]] — Complete desktop app documentation
