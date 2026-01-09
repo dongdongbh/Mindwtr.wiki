@@ -35,11 +35,11 @@ Mindwtr includes these preset location contexts:
 
 ---
 
-## Energy Contexts (#)
+## Tags (#)
 
-Mindwtr includes energy/mode contexts for filtering by mental state:
+Mindwtr includes tags for filtering by mental state, mode, or topic:
 
-| Context      | Use When                          |
+| Tag          | Use When                          |
 | ------------ | --------------------------------- |
 | `#focused`   | Deep work requiring concentration |
 | `#lowenergy` | Simple tasks for tired moments    |
@@ -53,7 +53,7 @@ Mindwtr includes energy/mode contexts for filtering by mental state:
 - `Brainstorm campaign ideas #creative`
 - `Process expenses #routine @computer`
 
-### Why Energy Contexts?
+### Why Tags?
 
 Your productivity varies throughout the day:
 - **Morning:** High focus, tackle #focused tasks

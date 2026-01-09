@@ -55,9 +55,10 @@ Mindwtr supports natural language quick-add. Type directly in the task input:
 | `@context`         | `Buy milk @errands`        | Adds @errands context |
 | `#tag`             | `Research topic #creative` | Adds #creative tag    |
 | `+Project`         | `Call vendor +HomeReno`    | Assigns to project    |
+| `+Multi Word`      | `+New Project Name`        | Assigns to "New Project Name" |
 | `/due:date`        | `Report /due:friday`       | Sets due date         |
 | `/note:text`       | `Task /note:remember X`    | Adds description      |
-| `/next` `/waiting` | `Follow up /waiting`       | Sets status           |
+| `/status`          | `/next`, `/waiting`, `/done` | Sets status (also `/someday`, `/inbox`) |
 
 **Date examples:**
 - `/due:today`, `/due:tomorrow`

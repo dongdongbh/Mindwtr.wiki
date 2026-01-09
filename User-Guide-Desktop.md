@@ -71,7 +71,13 @@ Filter tasks by location or tool context:
 
 - `@home`, `@work`, `@errands`, `@agendas`
 - `@computer`, `@phone`, `@anywhere`
-- Energy contexts: `#focused`, `#lowenergy`, `#creative`, `#routine`
+
+### 🏷️ Tags
+
+Filter tasks by energy level, mode, or topic:
+
+- Energy: `#focused`, `#lowenergy`, `#creative`
+- Topic: `#health`, `#finance`
 
 ### ⏳ Waiting For
 
@@ -194,7 +200,7 @@ Save frequently used searches for quick access:
 
 Capture tasks from anywhere on your desktop without switching windows:
 
-1. Press the global hotkey (configurable in Settings)
+1. Press the global hotkey (hardcoded to Alt+Shift+A)
 2. Type your task with quick-add syntax
 3. Press Enter to add to Inbox
 4. Continue what you were doing
@@ -234,18 +240,11 @@ Mindwtr sends desktop notifications to keep you on track:
 - **Start time alerts** — Reminds you when it's time to begin
 - **Recurring task reminders** — Notifications for recurring items
 
-### Snooze
-
-When a notification appears, you can:
-- **Dismiss** — Close the notification
-- **Snooze** — Remind again later (5 min, 15 min, 1 hour, etc.)
-
 ### Settings
 
 Configure notifications in Settings (coming soon):
 - Enable/disable notifications
 - Set reminder lead time
-- Choose snooze intervals
 
 ---
 
@@ -272,6 +271,7 @@ Configure notifications in Settings (coming soon):
 | Property          | Description                                         |
 | ----------------- | --------------------------------------------------- |
 | **Status**        | inbox, next, waiting, someday, done, archived       |
+| **Priority**      | low, medium, high, urgent                           |
 | **Contexts**      | Location/tool tags (e.g., @home, @work)             |
 | **Tags**          | Energy/mode tags (e.g., #focused, #lowenergy)       |
 | **Due Date**      | When the task is due                                |
@@ -282,7 +282,6 @@ Configure notifications in Settings (coming soon):
 | **Checklist**     | Sub-items for multi-step tasks                      |
 | **Description**   | Markdown-formatted notes with preview               |
 | **Attachments**   | Files and links attached to the task                |
-| **Blocked By**    | Tasks that must complete before this one            |
 | **Location**      | Physical location                                   |
 | **Project**       | Parent project assignment                           |
 
@@ -292,14 +291,6 @@ Configure notifications in Settings (coming soon):
 
 When you complete a recurring task, Mindwtr automatically creates the next instance with updated dates.
 
-### Task Dependencies
-
-Block tasks until other tasks are completed:
-
-1. Open the task editor
-2. Under **"Blocked by"**, select the task(s) that must be done first
-3. Blocked tasks are hidden from Next Actions
-4. Parent tasks show **"Unblocks X tasks"** indicator
 
 ---
 
@@ -365,7 +356,7 @@ Access Settings from the sidebar.
 
 ### General
 - **Appearance**: Light, Dark, or System
-- **Language**: English, Chinese (中文)
+- **Language**: English, Chinese, Spanish, Hindi, Arabic, German, Russian, Japanese, French, Portuguese, Korean, Italian, Turkish
 - **Keyboard Shortcuts**: Vim or Emacs preset
 
 ### Notifications

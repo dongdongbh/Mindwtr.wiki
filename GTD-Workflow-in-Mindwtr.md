@@ -98,15 +98,15 @@ flowchart TD
 | `done`     | Completed          | Done          |
 | `archived` | Finished and filed | Archived      |
 
-### Contexts
+### Contexts and Tags
 
 Add contexts to filter by where you can do tasks:
 
-**Location contexts:**
+**Location contexts (@):**
 - `@home`, `@work`, `@errands`, `@anywhere`
 - `@computer`, `@phone`, `@agendas`
 
-**Energy contexts:**
+**Tags (#):**
 - `#focused` — Deep work
 - `#lowenergy` — Simple tasks
 - `#creative` — Brainstorming

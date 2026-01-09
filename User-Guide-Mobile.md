@@ -106,8 +106,10 @@ Mindwtr parses natural language when adding tasks:
 | `@context`   | `@home`           | Adds context       |
 | `#tag`       | `#focused`        | Adds tag           |
 | `+Project`   | `+HomeReno`       | Assigns to project |
+| `+Multi Word`| `+New Project`    | Assigns to "New Project" |
 | `/due:date`  | `/due:friday`     | Sets due date      |
 | `/note:text` | `/note:call back` | Adds description   |
+| `/status`    | `/next`, `/waiting` | Sets status      |
 
 **Date formats:** today, tomorrow, friday, next week, in 3 days
 
@@ -342,7 +344,9 @@ Browse and filter tasks by context.
 - `@phone` — Need a phone
 - `@anywhere` — Can do anywhere
 
-### Energy Contexts
+### Tags
+
+Filter tasks by energy level, mode, or topic:
 
 - `#focused` — Deep work requiring concentration
 - `#lowenergy` — Simple tasks for tired moments
@@ -402,7 +406,7 @@ Make sure notifications are enabled:
 ### General
 
 - **Appearance** — System, Light, or Dark
-- **Language** — English, Chinese (中文)
+- **Language** — English, Chinese, Spanish, Hindi, Arabic, German, Russian, Japanese, French, Portuguese, Korean, Italian, Turkish
 
 ### Notifications
 

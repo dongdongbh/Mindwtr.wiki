@@ -12,9 +12,10 @@ Change presets in **Settings → Keyboard Shortcuts**.
 
 | Key | Action                       |
 | --- | ---------------------------- |
-| `/` | Open global search           |
+| `/` or `Ctrl+K` | Open global search           |
 | `?` | Show keyboard shortcuts help |
 | `Ctrl+\\` / `Cmd+\\` | Toggle Focus Mode |
+| `Ctrl+B` / `Cmd+B` | Toggle Sidebar |
 
 **Go to views** (press `g` then the key):
 
@@ -57,9 +58,10 @@ When a task list is visible:
 
 | Key      | Action                       |
 | -------- | ---------------------------- |
-| `Ctrl-s` | Open global search           |
+| `Ctrl-s` or `Ctrl+K` | Open global search           |
 | `Ctrl-h` | Show keyboard shortcuts help |
 | `Ctrl+\\` / `Cmd+\\` | Toggle Focus Mode |
+| `Ctrl+B` / `Cmd+B` | Toggle Sidebar |
 
 **Go to views** (use Alt + key):
 

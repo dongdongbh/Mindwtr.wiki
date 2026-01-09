@@ -32,7 +32,6 @@ This page captures the phased roadmap and how work splits between `@mindwtr/core
 
 - ✅ Auto‑Sync + Status
 - ✅ Bulk Actions & List Customization
-- ✅ Task Dependencies / Blocking
 - ✅ Hierarchical Contexts/Tags
 - ✅ Areas (Project Groups)
 
