@@ -298,10 +298,6 @@ Note: This deletes local data.
 
 See [[Contributing]].
 
-### Is there a roadmap?
-
-See the [roadmap.md](https://github.com/dongdongbh/Mindwtr/blob/main/docs/roadmap.md) in the repository.
-
 ---
 
 ## See Also
