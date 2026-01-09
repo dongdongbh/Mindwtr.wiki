@@ -42,7 +42,7 @@ interface Task {
     projectId?: string;            // Parent project ID
     isFocusedToday?: boolean;      // Today's priority
     pushCount?: number;            // Number of times due date was pushed later
-    timeEstimate?: TimeEstimate;   // '5min' | '15min' | '30min' | '1hr' | '2hr+'
+    timeEstimate?: TimeEstimate;   // '5min' | '10min' | '15min' | '30min' | '1hr' | '2hr' | '3hr' | '4hr' | '4hr+'
     reviewAt?: string;             // Tickler date
     completedAt?: string;          // When completed
     createdAt: string;             // Creation timestamp
@@ -61,6 +61,16 @@ type TaskStatus =
     | 'someday' 
     | 'done' 
     | 'archived';
+```
+
+### TaskPriority
+
+```typescript
+type TaskPriority = 
+    | 'low' 
+    | 'medium' 
+    | 'high' 
+    | 'urgent';
 ```
 
 ### Project

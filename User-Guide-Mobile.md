@@ -174,25 +174,15 @@ Your daily focus dashboard.
 
 ### Sections
 
-| Section           | Content                        |
-| ----------------- | ------------------------------ |
-| **Today's Focus** | Up to 3 starred priority tasks |
-| **In Progress**   | Currently active tasks         |
-| **Overdue**       | Past due items                 |
-| **Due Today**     | Tasks due today                |
-| **Next Actions**  | Ready tasks without due dates  |
-| **Review Due**    | Items with tickler dates       |
-| **Upcoming**      | Tasks due in the next few days |
+| Section      | Content                                                                 |
+| ------------ | ----------------------------------------------------------------------- |
+| **Today**    | Tasks focused for today, due today/overdue, or starting today           |
+| **Next**     | Context-filtered actionable tasks ready to be picked up                 |
 
 ### Focus Tasks
 
-- Tap the star icon on any task to add to Today's Focus (max 3)
-- Starred tasks appear at the top for visibility
-
-### Zen Mode
-
-- Toggle **Zen Mode** to focus only on the top 3 tasks due today
-- Overdue and other sections are hidden while Zen Mode is on
+- Swipe a task to toggle "Focus" status (add to Today list)
+- Focused tasks appear at the top of the Today list
 
 ---
 

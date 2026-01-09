@@ -46,11 +46,11 @@ Context-filtered list of actionable tasks.
 
 Your daily focus dashboard showing:
 
-- **Today's Focus** — Up to 3 starred priority tasks
+- **Today's Focus** — Up to 3 starred priority tasks (toggle "Top 3 Only" for Zen Mode)
 - **Overdue** — Past due items
 - **Due Today** — Tasks due today
+- **Next Actions** — Ready tasks without due dates
 - **Review Due** — Items with tickler dates
-- **Upcoming** — Tasks due in the next few days
 
 ### 📁 Projects
 
@@ -59,7 +59,7 @@ Multi-step outcomes containing related tasks.
 - **Sequential mode** — Only first incomplete task shows in Next Actions
 - **Parallel mode** — All tasks show in Next Actions
 - **Status** — Active, Waiting, Someday, Archived
-- **Areas of Focus** — Group projects by higher-level areas (e.g., Work, Health)
+- **Areas of Focus** — Group projects by higher-level areas (e.g., Work, Health) to keep your sidebar organized.
 - **Project tags** — Tag projects and filter by tag
 - **Support notes** — Add planning notes and reference material
 - **Review date** — Set tickler dates for project review
@@ -242,7 +242,7 @@ Mindwtr sends desktop notifications to keep you on track:
 
 ### Settings
 
-Configure notifications in Settings (coming soon):
+Configure notifications in Settings:
 - Enable/disable notifications
 - Set reminder lead time
 

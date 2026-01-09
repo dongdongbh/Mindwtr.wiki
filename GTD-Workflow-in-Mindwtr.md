@@ -166,16 +166,15 @@ Schedule 30-90 minutes weekly, same time, same place.
 
 ---
 
-## 5. Engage
+### Engage
 
 ### Choosing What to Work On
 
 Use the **Agenda** view to see:
 - Today's focused tasks (starred items)
-- In-progress work
+- Next Actions (context-filtered or general)
 - Overdue items
 - Due today
-- Next Actions by context
 
 ### Context Filtering
 
@@ -197,7 +196,7 @@ Star up to 3 tasks as today's priorities:
 
 1. Open **Agenda** to see today's priorities
 2. Set up to 3 focus tasks for the day
-3. Start working on the first one (mark as In Progress)
+3. Start working on the first one (mark as Focus)
 
 ### Throughout the Day
 

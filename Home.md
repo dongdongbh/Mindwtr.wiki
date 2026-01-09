@@ -84,6 +84,30 @@ Mindwtr is **simple by default and powerful when needed**. We focus on reducing 
 | 🌍 **i18n**            | EN, 中文, ES, HI, AR, DE, RU, JA, FR, PT, KO, IT, TR |
 | 🖥️ **Cross-Platform**  | Desktop (Tauri) + Mobile (React Native)            |
 
+## 📱 Feature Parity Matrix
+
+| Feature | Desktop (Tauri) | Mobile (React Native) |
+| :--- | :---: | :---: |
+| **Core GTD Views** | ✅ | ✅ |
+| **Inbox & Capture** | ✅ (Global Hotkey) | ✅ (Share Sheet, Widget) |
+| **Next Actions** | ✅ | ✅ |
+| **Projects** | ✅ | ✅ |
+| **Areas of Focus** | ✅ | ✅ |
+| **Contexts & Tags** | ✅ | ✅ |
+| **Agenda View** | ✅ (Top 3 Focus) | ✅ (Zen Mode) |
+| **Board View (Kanban)** | ✅ | ✅ |
+| **Calendar View** | ✅ | ✅ |
+| **Weekly Review** | ✅ | ✅ |
+| **Focus/Zen Mode** | ✅ (Sidebar toggle + Top 3) | ✅ (Zen toggle) |
+| **Notifications** | ✅ | ✅ |
+| **Widgets** | ❌ | ✅ (Android/iOS) |
+| **Global Hotkey** | ✅ | ❌ |
+| **Share Sheet** | ❌ | ✅ |
+| **Keyboard Shortcuts** | ✅ (Vim/Emacs) | ❌ |
+| **File Sync** | ✅ | ✅ |
+| **WebDAV Sync** | ✅ | ✅ |
+| **AI Assistant** | ✅ | ✅ |
+
 ---
 
 ## 🚀 Quick Links
