@@ -28,16 +28,16 @@ interface Task {
     id: string;                    // UUID
     title: string;                 // Task title
     status: TaskStatus;            // Current status
+    taskMode?: 'task' | 'list';    // Default: 'task'
+    priority?: TaskPriority;       // 'low' | 'medium' | 'high' | 'urgent'
     startTime?: string;            // ISO date string
     dueDate?: string;              // ISO date string
-    recurrence?: string | {        // 'daily' | 'weekly' | 'monthly' | 'yearly'
-        rule: string;
-        strategy?: 'strict' | 'fluid';
-    };
+    recurrence?: Recurrence | RecurrenceRule;
     tags: string[];                // e.g., ['#focused']
     contexts: string[];            // e.g., ['@home', '@work']
     checklist?: ChecklistItem[];   // Sub-items
     description?: string;          // Notes
+    attachments?: Attachment[];    // Files/Links
     location?: string;             // Physical location
     projectId?: string;            // Parent project ID
     isFocusedToday?: boolean;      // Today's priority
@@ -48,6 +48,8 @@ interface Task {
     createdAt: string;             // Creation timestamp
     updatedAt: string;             // Last update timestamp
     deletedAt?: string;            // Soft-delete timestamp
+    purgedAt?: string;             // Permanently deleted (tombstone only)
+    orderNum?: number;             // Manual sort order
 }
 ```
 
@@ -63,16 +65,6 @@ type TaskStatus =
     | 'archived';
 ```
 
-### TaskPriority
-
-```typescript
-type TaskPriority = 
-    | 'low' 
-    | 'medium' 
-    | 'high' 
-    | 'urgent';
-```
-
 ### Project
 
 ```typescript
@@ -81,10 +73,44 @@ interface Project {
     title: string;
     status: 'active' | 'someday' | 'waiting' | 'archived';
     color: string;                 // Hex color code
+    areaId?: string;               // Parent Area ID
+    tagIds: string[];              // Associated tags
+    order: number;                 // Sort order within area
     isSequential?: boolean;        // Show only first task in Next Actions
     isFocused?: boolean;           // Priority project (max 5)
     supportNotes?: string;         // Planning notes
+    attachments?: Attachment[];    // Files/Links
     reviewAt?: string;             // Tickler date
+    createdAt: string;
+    updatedAt: string;
+    deletedAt?: string;
+}
+```
+
+### Area
+
+```typescript
+interface Area {
+    id: string;
+    name: string;
+    color?: string;
+    icon?: string;
+    order: number;
+    createdAt?: string;
+    updatedAt?: string;
+}
+```
+
+### Attachment
+
+```typescript
+interface Attachment {
+    id: string;
+    kind: 'file' | 'link';
+    title: string;
+    uri: string;
+    mimeType?: string;
+    size?: number;
     createdAt: string;
     updatedAt: string;
     deletedAt?: string;
@@ -97,19 +123,16 @@ interface Project {
 interface AppData {
     tasks: Task[];
     projects: Project[];
+    areas: Area[];
     settings: {
         theme?: 'light' | 'dark' | 'system';
         language?: 'en' | 'zh' | 'system';
-        weekStart?: 'monday' | 'sunday';
-        dateFormat?: string;
-        keybindingStyle?: 'vim' | 'emacs';
-        gtd?: {
-             // ...
-             autoArchiveDays?: number;
+        // ... many other settings
+        ai?: {
+            enabled?: boolean;
+            provider?: 'gemini' | 'openai' | 'anthropic';
+            // ...
         };
-        weeklyReviewEnabled?: boolean;
-        weeklyReviewDay?: number; // 0 = Sunday
-        weeklyReviewTime?: string; // HH:mm
     };
 }
 ```
@@ -127,13 +150,7 @@ import { useTaskStore } from '@mindwtr/core';
 
 function MyComponent() {
     const { tasks, projects, addTask, updateTask } = useTaskStore();
-    
-    // Read state
-    const inboxTasks = tasks.filter(t => t.status === 'inbox');
-    
-    // Perform actions
-    await addTask('New task');
-    await updateTask(taskId, { status: 'next' });
+    // ...
 }
 ```
 
@@ -143,117 +160,94 @@ function MyComponent() {
 | ----------- | --------------------- | ------------------------------- |
 | `tasks`     | `Task[]`              | All visible (non-deleted) tasks |
 | `projects`  | `Project[]`           | All visible projects            |
+| `areas`     | `Area[]`              | All areas                       |
 | `settings`  | `AppData['settings']` | App settings                    |
 | `isLoading` | `boolean`             | Loading state                   |
 | `error`     | `string \| null`      | Error message                   |
 
 ### Store Actions
 
-#### fetchData
-
-Load all data from storage.
+#### Task Operations
 
 ```typescript
-await fetchData();
+// Create
+addTask(title: string, initialProps?: Partial<Task>): Promise<void>;
+
+// Update
+updateTask(id: string, updates: Partial<Task>): Promise<void>;
+
+// Move
+moveTask(id: string, newStatus: TaskStatus): Promise<void>;
+
+// Delete (Soft)
+deleteTask(id: string): Promise<void>;
+
+// Restore
+restoreTask(id: string): Promise<void>;
+
+// Duplicate
+duplicateTask(id: string, asNextAction?: boolean): Promise<void>;
+
+// Reset Checklist
+resetTaskChecklist(id: string): Promise<void>;
+
+// Batch Operations
+batchUpdateTasks(updates: Array<{ id: string; updates: Partial<Task> }>): Promise<void>;
+batchMoveTasks(ids: string[], newStatus: TaskStatus): Promise<void>;
+batchDeleteTasks(ids: string[]): Promise<void>;
 ```
 
-#### addTask
-
-Create a new task.
+#### Project Operations
 
 ```typescript
-await addTask(title: string, initialProps?: Partial<Task>);
+// Create
+addProject(title: string, color: string, initialProps?: Partial<Project>): Promise<Project>;
 
-// Examples
-await addTask('Buy groceries');
-await addTask('Call client', { 
-    status: 'next', 
-    contexts: ['@phone'] 
-});
+// Update
+updateProject(id: string, updates: Partial<Project>): Promise<void>;
+
+// Delete
+deleteProject(id: string): Promise<void>;
+
+// Toggle Focus
+toggleProjectFocus(id: string): Promise<void>;
+
+// Reorder
+reorderProjects(orderedIds: string[], areaId?: string): Promise<void>;
+reorderProjectTasks(projectId: string, orderedIds: string[]): Promise<void>;
 ```
 
-#### updateTask
-
-Update an existing task.
+#### Area Operations
 
 ```typescript
-await updateTask(id: string, updates: Partial<Task>);
+// Create
+addArea(name: string, initialProps?: Partial<Area>): Promise<void>;
 
-// Examples
-await updateTask(taskId, { status: 'done' });
-await updateTask(taskId, { 
-    dueDate: '2025-01-15T09:00:00Z',
-    contexts: ['@work'] 
-});
+// Update
+updateArea(id: string, updates: Partial<Area>): Promise<void>;
+
+// Delete
+deleteArea(id: string): Promise<void>;
+
+// Reorder
+reorderAreas(orderedIds: string[]): Promise<void>;
 ```
 
-#### deleteTask
-
-Soft-delete a task.
+#### Tag Operations
 
 ```typescript
-await deleteTask(id: string);
+// Delete (from all tasks and projects)
+deleteTag(tagId: string): Promise<void>;
 ```
 
-#### moveTask
-
-Move task to a different status.
+#### Data Operations
 
 ```typescript
-await moveTask(id: string, newStatus: TaskStatus);
+// Load
+fetchData(): Promise<void>;
 
-// Example
-await moveTask(taskId, 'next');
-```
-
-#### addProject
-
-Create a new project.
-
-```typescript
-await addProject(title: string, color: string, initialProps?: Partial<Project>);
-
-// Example
-await addProject('Home Renovation', '#3B82F6');
-```
-
-#### updateProject
-
-Update a project.
-
-```typescript
-await updateProject(id: string, updates: Partial<Project>);
-
-// Examples
-await updateProject(projectId, { isSequential: true });
-await updateProject(projectId, { status: 'completed' });
-```
-
-#### deleteProject
-
-Soft-delete a project and all its tasks.
-
-```typescript
-await deleteProject(id: string);
-```
-
-#### toggleProjectFocus
-
-Toggle project focus status (max 5 focused).
-
-```typescript
-await toggleProjectFocus(id: string);
-```
-
-#### updateSettings
-
-Update app settings.
-
-```typescript
-await updateSettings(updates: Partial<AppData['settings']>);
-
-// Example
-await updateSettings({ theme: 'dark', language: 'zh' });
+// Settings
+updateSettings(updates: Partial<AppData['settings']>): Promise<void>;
 ```
 
 ---
@@ -277,18 +271,8 @@ setStorageAdapter(myStorageAdapter);
 interface StorageAdapter {
     getData: () => Promise<AppData>;
     saveData: (data: AppData) => Promise<void>;
+    queryTasks?: (options: TaskQueryOptions) => Promise<Task[]>;
 }
-```
-
-### flushPendingSave
-
-Immediately save any pending debounced data.
-
-```typescript
-import { flushPendingSave } from '@mindwtr/core';
-
-// Call when app goes to background
-await flushPendingSave();
 ```
 
 ---
@@ -303,12 +287,6 @@ Parse natural language task input.
 import { parseQuickAdd } from '@mindwtr/core';
 
 const result = parseQuickAdd(input: string, projects?: Project[]);
-
-// Returns:
-interface QuickAddResult {
-    title: string;          // Cleaned task title
-    props: Partial<Task>;   // Extracted properties
-}
 ```
 
 ### Syntax
@@ -322,64 +300,24 @@ interface QuickAddResult {
 | `/note:text` | `/note:remember X` | `description: 'remember X'` |
 | `/status`    | `/next`            | `status: 'next'`            |
 
-### Date Parsing
-
-Supported date formats:
-- `today`, `tomorrow`
-- Day names: `monday`, `friday`
-- Relative: `in 3 days`, `next week`, `next month`
-- ISO: `2025-01-15`
-
-```typescript
-parseQuickAdd('Call client /due:friday @phone');
-// { title: 'Call client', props: { dueDate: '...', contexts: ['@phone'] } }
-```
-
----
-
-## Recurrence
-
-### createNextRecurringTask
-
-Create the next instance of a recurring task.
-
-```typescript
-import { createNextRecurringTask } from '@mindwtr/core';
-
-const nextTask = createNextRecurringTask(
-    task: Task,
-    completedAtIso: string,
-    previousStatus: TaskStatus
-);
-// Returns Task | null
-```
-
-Behavior notes:
-- **Strict recurrence** (default): if `task.dueDate` is set, the next occurrence is calculated from that due date.
-- **Fluid recurrence**: the next occurrence is calculated from `completedAtIso` (or "now") instead of the previous due date.
-
-### isRecurrenceRule
-
-Check if a value is a valid recurrence rule.
-
-```typescript
-import { isRecurrenceRule } from '@mindwtr/core';
-
-isRecurrenceRule('daily');  // true
-isRecurrenceRule('biweekly');  // false
-```
-
-### RECURRENCE_RULES
-
-Available recurrence options.
-
-```typescript
-const RECURRENCE_RULES = ['daily', 'weekly', 'monthly', 'yearly'];
-```
-
 ---
 
 ## Sync
+
+### performSyncCycle
+
+Execute a full sync cycle (read local -> read remote -> merge -> write back).
+
+```typescript
+import { performSyncCycle } from '@mindwtr/core';
+
+const result = await performSyncCycle({
+    readLocal: () => Promise<AppData>,
+    readRemote: () => Promise<AppData | null>,
+    writeLocal: (data) => Promise<void>,
+    writeRemote: (data) => Promise<void>
+});
+```
 
 ### mergeAppData
 
@@ -389,29 +327,6 @@ Merge two AppData objects using Last-Write-Wins.
 import { mergeAppData } from '@mindwtr/core';
 
 const merged = mergeAppData(localData: AppData, remoteData: AppData);
-```
-
----
-
-## Contexts
-
-### Preset Contexts
-
-```typescript
-import { 
-    LOCATION_CONTEXTS, 
-    ENERGY_CONTEXTS, 
-    PRESET_CONTEXTS 
-} from '@mindwtr/core';
-
-// LOCATION_CONTEXTS
-['@home', '@work', '@errands', '@agendas', '@computer', '@phone', '@anywhere']
-
-// ENERGY_CONTEXTS  
-['#focused', '#lowenergy', '#creative', '#routine']
-
-// PRESET_CONTEXTS
-[...LOCATION_CONTEXTS, ...ENERGY_CONTEXTS]
 ```
 
 ---
@@ -427,37 +342,6 @@ import { translations, Language } from '@mindwtr/core';
 
 translations.en['nav.inbox'];  // 'Inbox'
 translations.zh['nav.inbox'];  // '收集箱'
-```
-
-### Language Type
-
-```typescript
-type Language = 'en' | 'zh';
-```
-
----
-
-## Utilities
-
-### isDueForReview
-
-Check if a task/project is due for review.
-
-```typescript
-import { isDueForReview } from '@mindwtr/core';
-
-const isDue = isDueForReview(item: { reviewAt?: string });
-```
-
-### safeParseDate
-
-Safely parse a date string.
-
-```typescript
-import { safeParseDate } from '@mindwtr/core';
-
-const date = safeParseDate(dateString: string | undefined);
-// Returns Date | null
 ```
 
 ---

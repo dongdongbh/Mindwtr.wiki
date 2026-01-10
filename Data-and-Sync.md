@@ -35,9 +35,9 @@ Data is stored in a local SQLite database, with a JSON sync/backup file:
 
 ## Sync Backends
 
-Mindwtr supports two sync backends:
+Mindwtr supports three sync backends:
 
-### File Sync
+### 1. File Sync
 
 Sync via a shared JSON file with any folder-based sync service:
 
@@ -61,9 +61,7 @@ Then:
 2. Use the bridge app to sync that folder to a local folder on Android.
 3. In Mindwtr, select the local `data.json` file in **Settings → Data & Sync**.
 
-This matches how other local‑first apps (like Obsidian) support OneDrive on Android.
-
-### WebDAV Sync
+### 2. WebDAV Sync
 
 Sync directly to a WebDAV server:
 
@@ -71,6 +69,14 @@ Sync directly to a WebDAV server:
 - ownCloud
 - Box.com
 - Any WebDAV-compatible server
+
+### 3. Mindwtr Cloud (Self-Hosted)
+
+For advanced users, Mindwtr includes a simple sync server (`apps/cloud`) that can be self-hosted.
+
+- **Protocol**: Simple REST API (GET/PUT)
+- **Auth**: Bearer token (mapped to a specific data file on the server)
+- **Deployment**: Node.js/Bun
 
 ---
 
@@ -278,7 +284,9 @@ The `data.json` file structure:
       "name": "Research",
       "color": "#3B82F6",
       "icon": "🔬",
-      "order": 0
+      "order": 0,
+      "createdAt": "2025-01-01T10:00:00Z",
+      "updatedAt": "2025-01-10T15:30:00Z"
     }
   ],
   "settings": {

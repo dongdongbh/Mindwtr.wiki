@@ -10,6 +10,7 @@ Mindwtr is a cross-platform GTD application with:
 
 - **Desktop app** — Tauri v2 (Rust + React)
 - **Mobile app** — React Native + Expo
+- **Cloud Sync** — Node.js (Bun) sync server
 - **Shared core** — TypeScript business logic package
 
 ```
@@ -24,7 +25,12 @@ Mindwtr is a cross-platform GTD application with:
 ├─────────────────────────────┬───────────────────────────┤
 │    Tauri FS (Rust)          │     AsyncStorage          │
 │    Local JSON file          │     App storage           │
-└─────────────────────────────┴───────────────────────────┘
+└──────────────┬──────────────┴───────────────────────────┘
+               │
+┌──────────────▼──────────────┐
+│        Cloud / Sync         │
+│   WebDAV / Local / Server   │
+└─────────────────────────────┘
 ```
 
 ---
@@ -36,6 +42,7 @@ The project uses a monorepo with Bun workspaces:
 ```
 Mindwtr/
 ├── apps/
+│   ├── cloud/           # Sync server (Bun)
 │   ├── desktop/         # Tauri app
 │   └── mobile/          # Expo app
 ├── packages/
@@ -58,16 +65,19 @@ The core package contains all shared business logic:
 
 ### Modules
 
-| Module          | Purpose                                     |
-| --------------- | ------------------------------------------- |
-| `store.ts`      | Zustand state store with all actions        |
-| `types.ts`      | TypeScript interfaces (Task, Project, etc.) |
-| `i18n.ts`       | Translation strings (en, zh)                |
-| `contexts.ts`   | Preset contexts and tags                    |
-| `quick-add.ts`  | Natural language task parser                |
-| `recurrence.ts` | Recurring task logic                        |
-| `sync.ts`       | Data merge utilities                        |
-| `date.ts`       | Safe date parsing utilities                 |
+| Module              | Purpose                                       |
+| ------------------- | --------------------------------------------- |
+| `store.ts`          | Zustand state store with all actions          |
+| `types.ts`          | TypeScript interfaces (Task, Project, etc.)   |
+| `i18n.ts`           | Translation strings and loading               |
+| `contexts.ts`       | Preset contexts and tags                      |
+| `quick-add.ts`      | Natural language task parser                  |
+| `recurrence.ts`     | Recurring task logic (RFC 5545 partial)       |
+| `sync.ts`           | Data merge utilities (LWW + Tombstones)       |
+| `date.ts`           | Safe date parsing utilities                   |
+| `ai/`               | AI integration (Gemini/OpenAI/Anthropic)      |
+| `sqlite-adapter.ts` | Local storage adapter interface               |
+| `webdav.ts`         | WebDAV sync client                            |
 
 ### Design Principles
 
@@ -100,9 +110,8 @@ apps/desktop/
 │   │   ├── TaskItem.tsx  # Task component
 │   │   └── views/        # View components
 │   ├── contexts/         # React contexts
+│   ├── store/            # UI-specific state (filters, focus mode)
 │   └── lib/              # Utilities
-│       ├── storage-service.ts
-│       └── sync-service.ts
 │
 ├── src-tauri/            # Rust backend
 │   ├── src/main.rs       # Entry point
@@ -115,7 +124,7 @@ apps/desktop/
 ### Data Flow
 
 ```
-User Action → React Component → Zustand Store → Storage Adapter → Tauri FS → JSON File
+User Action → React Component → Zustand Store (@mindwtr/core) → Storage Adapter → Tauri FS → JSON File
 ```
 
 ### Tauri Commands
@@ -183,23 +192,21 @@ Drawer/Stack Layout
 
 ### Zustand Store
 
-The central store manages all application state:
+The central store (`@mindwtr/core/src/store.ts`) manages all application state:
 
 ```typescript
 interface TaskStore {
     tasks: Task[];
     projects: Project[];
+    areas: Area[];
     settings: AppData['settings'];
-    isLoading: boolean;
-    error: string | null;
     
     // Actions
     fetchData: () => Promise<void>;
     addTask: (title: string, props?: Partial<Task>) => Promise<void>;
     updateTask: (id: string, updates: Partial<Task>) => Promise<void>;
     deleteTask: (id: string) => Promise<void>;
-    moveTask: (id: string, newStatus: TaskStatus) => Promise<void>;
-    // ... project and settings actions
+    // ... projects, areas, and settings actions
 }
 ```
 
@@ -211,7 +218,7 @@ The store uses injected storage adapters:
 // Desktop: Tauri file system
 setStorageAdapter(tauriStorage);
 
-// Mobile: AsyncStorage
+// Mobile: AsyncStorage or FileSystem
 setStorageAdapter(mobileStorage);
 ```
 
@@ -232,22 +239,26 @@ interface Task {
     id: string;
     title: string;
     status: TaskStatus;  // inbox | next | waiting | someday | done | archived
+    priority?: TaskPriority; // low | medium | high | urgent
     startTime?: string;
     dueDate?: string;
-    recurrence?: string; // daily | weekly | monthly | yearly
+    recurrence?: Recurrence | RecurrenceRule;
     tags: string[];
     contexts: string[];
     checklist?: ChecklistItem[];
     description?: string;
+    attachments?: Attachment[];
     location?: string;
     projectId?: string;
     isFocusedToday?: boolean;
     timeEstimate?: TimeEstimate;
-    reviewAt?: string;
+    reviewAt?: string; // Tickler/review date
     completedAt?: string;
     createdAt: string;
     updatedAt: string;
     deletedAt?: string;  // Tombstone for sync
+    pushCount?: number;
+    orderNum?: number;
 }
 ```
 
@@ -257,12 +268,43 @@ interface Task {
 interface Project {
     id: string;
     title: string;
-    status: 'active' | 'completed' | 'archived';
+    status: 'active' | 'someday' | 'waiting' | 'archived';
     color: string;
+    areaId?: string;
+    tagIds: string[];
     isSequential?: boolean;
     isFocused?: boolean;
     supportNotes?: string;
+    attachments?: Attachment[];
     reviewAt?: string;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt?: string;
+}
+```
+
+### Area
+
+```typescript
+interface Area {
+    id: string;
+    name: string;
+    color?: string;
+    icon?: string;
+    order: number;
+    createdAt?: string;
+    updatedAt?: string;
+}
+```
+
+### Attachment
+
+```typescript
+interface Attachment {
+    id: string;
+    kind: 'file' | 'link';
+    title: string;
+    uri: string;
     createdAt: string;
     updatedAt: string;
     deletedAt?: string;
@@ -273,33 +315,31 @@ interface Project {
 
 ## Sync Strategy
 
-### Last-Write-Wins (LWW)
+### Last-Write-Wins (LWW) with Tombstones
 
-Each item is merged independently based on `updatedAt`:
+Data synchronization relies on merging local and remote datasets based on timestamps (`updatedAt`).
 
-```typescript
-function mergeItem(local: Item, remote: Item): Item {
-    return local.updatedAt > remote.updatedAt ? local : remote;
-}
+### Merge Logic
+
+1. **Resolution**:
+    - If item exists in both: keep the one with newer `updatedAt`.
+    - If clock skew is within threshold (5 mins), prefer deletion over modification, otherwise rely on timestamps.
+2. **Tombstones**:
+    - Deleted items retain their record with `deletedAt` set.
+    - Prevents resurrection on sync.
+    - Allows proper merge across devices.
+3. **Conflicts**:
+    - Metadata-level conflicts are resolved automatically.
+    - Content-level conflicts (e.g. concurrent edits) follow LWW.
+
+### Sync Cycle
+
 ```
-
-### Tombstones
-
-Deleted items retain their record with `deletedAt` set:
-- Prevents resurrection on sync
-- Allows proper merge across devices
-- Can be cleaned up periodically
-
-### Merge Process
-
-```
-1. Read remote data from sync file
-2. For each item (by ID):
-   - If only local: keep local
-   - If only remote: add remote
-   - If both: keep newer (by updatedAt)
-3. Write merged result back
-4. Update local store
+1. Read Local Data
+2. Read Remote Data (Cloud/WebDAV/File)
+3. Merge (Memory) -> Generate Stats (conflicts, updates)
+4. Write Local (if changed)
+5. Write Remote (if changed)
 ```
 
 ---
@@ -308,36 +348,16 @@ Deleted items retain their record with `deletedAt` set:
 
 ### Structure
 
-Translations are in `packages/core/src/i18n.ts`:
+Translations are in `packages/core/src/i18n.ts` and `i18n-translations.ts`:
 
 ```typescript
 export const translations: Record<Language, Record<string, string>> = {
-    en: {
-        'nav.inbox': 'Inbox',
-        'nav.projects': 'Projects',
-        // ...
-    },
-    zh: {
-        'nav.inbox': '收集箱',
-        'nav.projects': '项目',
-        // ...
-    }
+    en: { 'nav.inbox': 'Inbox', ... },
+    zh: { 'nav.inbox': '收集箱', ... },
+    // ... other languages
 };
 ```
 
 ### Usage
 
-Each app has a language context that provides a `t()` function:
-
-```typescript
-const { t } = useLanguage();
-return <Text>{t('nav.inbox')}</Text>;
-```
-
----
-
-## See Also
-
-- [[Developer Guide]]
-- [[Core API]]
-- [[Contributing]]
+Each app has a language context that provides a `t()` function.

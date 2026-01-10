@@ -68,6 +68,7 @@ Install [Rust](https://rustup.rs/) and [Visual Studio Build Tools](https://visua
 ```
 Mindwtr/
 ├── apps/
+│   ├── cloud/             # Sync server (Bun)
 │   ├── desktop/           # Tauri v2 + React + Vite
 │   │   ├── src/           # React source
 │   │   │   ├── components/
@@ -92,6 +93,7 @@ Mindwtr/
 │           ├── i18n.ts    # Translations
 │           └── ...
 │
+├── scripts/               # Utility scripts (CLI, API, release)
 ├── docs/                  # Documentation
 ├── wiki/                  # Wiki source
 ├── .github/               # CI/CD workflows
@@ -112,6 +114,8 @@ Mindwtr/
 | `bun mobile:android` | Run on Android           |
 | `bun mobile:ios`     | Run on iOS               |
 | `bun test`           | Run all tests            |
+| `bun mindwtr:cli`    | Run CLI tool             |
+| `bun mindwtr:api`    | Run local API server     |
 
 ### Desktop (`apps/desktop`)
 
@@ -130,6 +134,12 @@ Mindwtr/
 | `bun ios`       | Run on iOS        |
 | `bun build:apk` | Build Android APK |
 
+### Cloud (`apps/cloud`)
+
+| Command   | Description     |
+| --------- | --------------- |
+| `bun dev` | Run sync server |
+
 ### Core (`packages/core`)
 
 | Command     | Description    |
@@ -141,14 +151,14 @@ Mindwtr/
 
 ## Tech Stack
 
-| Layer         | Desktop          | Mobile                |
-| ------------- | ---------------- | --------------------- |
-| **Framework** | React + Vite     | React Native + Expo   |
-| **Styling**   | Tailwind CSS     | NativeWind (Tailwind) |
-| **State**     | Zustand (shared) | Zustand (shared)      |
-| **Platform**  | Tauri v2 (Rust)  | Expo (iOS/Android)    |
-| **Router**    | React Router     | Expo Router           |
-| **Language**  | TypeScript       | TypeScript            |
+| Layer         | Desktop          | Mobile                | Cloud            |
+| ------------- | ---------------- | --------------------- | ---------------- |
+| **Framework** | React + Vite     | React Native + Expo   | Bun (Native HTTP)|
+| **Styling**   | Tailwind CSS     | NativeWind (Tailwind) | N/A              |
+| **State**     | Zustand (shared) | Zustand (shared)      | N/A              |
+| **Platform**  | Tauri v2 (Rust)  | Expo (iOS/Android)    | Bun              |
+| **Router**    | React Router     | Expo Router           | N/A              |
+| **Language**  | TypeScript       | TypeScript            | TypeScript       |
 
 ---
 

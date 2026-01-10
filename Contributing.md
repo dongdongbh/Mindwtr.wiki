@@ -188,6 +188,7 @@ describe('addTask', () => {
 ```
 Mindwtr/
 ├── apps/
+│   ├── cloud/          # Sync server
 │   ├── desktop/        # Tauri desktop app
 │   └── mobile/         # Expo mobile app
 ├── packages/
@@ -204,7 +205,7 @@ Mindwtr/
 | Business logic | `packages/core/src/`        |
 | Desktop UI     | `apps/desktop/src/`         |
 | Mobile UI      | `apps/mobile/app/`          |
-| Translations   | `packages/core/src/i18n.ts` |
+| Translations   | `packages/core/src/i18n-translations.ts` |
 | Documentation  | `docs/` or `wiki/`          |
 
 ---
@@ -213,7 +214,7 @@ Mindwtr/
 
 ### Adding Translations
 
-Edit `packages/core/src/i18n.ts`:
+Edit `packages/core/src/i18n-translations.ts`:
 
 ```typescript
 export const translations = {
@@ -228,7 +229,7 @@ export const translations = {
 
 ### Adding a New Language
 
-1. Add language code to the `Language` type
+1. Add language code to the `Language` type (in `i18n-types.ts`)
 2. Add translations object for the language
 3. Update language selector in Settings
 4. Test thoroughly
