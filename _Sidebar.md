@@ -30,6 +30,7 @@
 * [[Data and Sync]]
 * [[Cloud Sync]]
 * [[Local API]]
+* [[MCP Server]]
 * [[Web App PWA]]
 * [[Calendar Integration]]
 * [[AI Assistant]]
