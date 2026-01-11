@@ -48,6 +48,16 @@ As you type, Mindwtr can suggest:
 
 Copilot never applies changes without your approval.
 
+### Speech to Text
+
+Transcribe voice notes into tasks.
+
+- **Offline (Whisper)**: Download a model (~75MB for Tiny, ~150MB for Base) to transcribe fully offline.
+- **Cloud (OpenAI/Gemini)**: Use your API key for high-accuracy transcription.
+- **Modes**:
+  - **Smart Parse**: Extracts due dates, projects, and priorities from natural speech (e.g., "Buy milk tomorrow priority high").
+  - **Transcript Only**: Just the text.
+
 ## Notes
 
 - AI is **optional** — Mindwtr works fully without it.

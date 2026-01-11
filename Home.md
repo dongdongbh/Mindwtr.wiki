@@ -76,6 +76,7 @@ Mindwtr is **simple by default and powerful when needed**. We focus on reducing 
 | 📋 **Weekly Review**   | Guided GTD review wizard                           |
 | 🔁 **Recurring Tasks** | Daily/weekly/monthly + custom weekdays             |
 | 🔄 **File-based Sync** | Dropbox, Syncthing, Google Drive                   |
+| 🎙️ **Audio Capture**   | Voice-to-text with local Whisper or Cloud AI       |
 | 🤖 **AI Assistant**    | Clarify, break down, review (optional)             |
 | 🧩 **Copilot**         | Context/tag/time suggestions while typing          |
 | ♻️ **Reusable Lists**  | Duplicate or reset checklists                      |
@@ -106,6 +107,7 @@ Mindwtr is **simple by default and powerful when needed**. We focus on reducing 
 | **Keyboard Shortcuts** | ✅ (Vim/Emacs) | ❌ |
 | **File Sync** | ✅ | ✅ |
 | **WebDAV Sync** | ✅ | ✅ |
+| **Audio Capture** | ✅ (Whisper/Cloud) | ✅ |
 | **AI Assistant** | ✅ | ✅ |
 
 ---

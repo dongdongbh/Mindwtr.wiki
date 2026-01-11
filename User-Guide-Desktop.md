@@ -230,6 +230,30 @@ Mindwtr parses natural language when adding tasks:
 
 ---
 
+## Audio Capture & Transcription
+
+Capture tasks using your voice with AI-powered transcription.
+
+### Setup
+
+1. Go to **Settings → AI Assistant**.
+2. Enable **Speech to Text**.
+3. Choose a **Provider**:
+   - **OpenAI / Gemini**: Requires an API key (cloud-based).
+   - **Offline (Whisper)**: Runs locally on your device. Click **Download** to fetch the model once.
+4. Configure **Processing Mode**:
+   - **Smart Parse**: Extracts dates (`tomorrow`), priorities, and projects from your speech.
+   - **Transcript Only**: Transcribes text verbatim into the task.
+
+### Using Audio Capture
+
+- **Quick Add**: Toggle the capture mode to **Audio** (microphone icon) in the Quick Add bar.
+- **Record**: Click the microphone to start recording. Speak your task naturally.
+- **Finish**: Click stop to transcribe. The text will populate the input field.
+- **Attachments**: Enable "Save audio attachments" in **Settings → General** to keep the original voice note.
+
+---
+
 ## Notifications & Reminders
 
 Mindwtr sends desktop notifications to keep you on track:
