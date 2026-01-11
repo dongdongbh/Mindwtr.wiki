@@ -64,8 +64,7 @@ Mindwtr is **simple by default and powerful when needed**. We focus on reducing 
 | Feature               | Description                                        |
 | --------------------- | -------------------------------------------------- |
 | 📥 **Inbox**           | Capture everything with quick-add                  |
-| ▶️ **Next Actions**    | Context-filtered actionable tasks                  |
-| 🧭 **Agenda**          | Daily focus and time-based overview                |
+| 🎯 **Focus**           | Combined daily agenda and next actions             |
 | 📁 **Projects**        | Multi-step outcomes with sequential/parallel modes |
 | 🧭 **Areas of Focus**  | Group projects by higher-level areas               |
 | 🏷️ **Project Tags**    | Tag and filter projects                            |
@@ -91,11 +90,10 @@ Mindwtr is **simple by default and powerful when needed**. We focus on reducing 
 | :--- | :---: | :---: |
 | **Core GTD Views** | ✅ | ✅ |
 | **Inbox & Capture** | ✅ (Global Hotkey) | ✅ (Share Sheet, Widget) |
-| **Next Actions** | ✅ | ✅ |
+| **Focus View** | ✅ (Top 3 + Next) | ✅ (Zen Mode) |
 | **Projects** | ✅ | ✅ |
 | **Areas of Focus** | ✅ | ✅ |
 | **Contexts & Tags** | ✅ | ✅ |
-| **Agenda View** | ✅ (Top 3 Focus) | ✅ (Zen Mode) |
 | **Board View (Kanban)** | ✅ | ✅ |
 | **Calendar View** | ✅ | ✅ |
 | **Weekly Review** | ✅ | ✅ |
