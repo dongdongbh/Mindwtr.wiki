@@ -39,7 +39,7 @@ During weekly review, the assistant can flag stale tasks and suggest actions lik
 - Keep
 
 ### Copilot Suggestions
-(Only available in Inbox and Next Actions views)
+(Only available in Inbox and Focus views)
 
 As you type, Mindwtr can suggest:
 - Contexts

@@ -15,8 +15,7 @@ The mobile app uses tab navigation for main views and a drawer for additional vi
 | Tab            | Description                          |
 | -------------- | ------------------------------------ |
 | 📥 **Inbox**    | Capture and process incoming items   |
-| ▶️ **Next**     | Context-filtered next actions        |
-| 🧭 **Agenda**   | Daily focus and upcoming tasks       |
+| 🎯 **Focus**    | Daily dashboard and next actions     |
 | 📁 **Projects** | Multi-step outcomes                  |
 | ☰ **Menu**     | Access Board, Review, Calendar, etc. |
 
@@ -174,25 +173,9 @@ Tap **Process Inbox** to start the clarify workflow:
 
 ---
 
-## Next Actions
+## Focus
 
-Your context-filtered list of actionable tasks.
-
-### Features
-
-- **Context filter** — Tap a context chip to filter
-- **Task count** — Shows number of ready tasks
-- **Promote section** — Todo tasks ready to become Next Actions
-
-### Quick Status
-
-Tap the status badge on any task to quickly change its status.
-
----
-
-## Agenda
-
-Your daily focus dashboard.
+Your primary dashboard for doing.
 
 ### Sections
 
@@ -201,10 +184,11 @@ Your daily focus dashboard.
 | **Today**    | Tasks focused for today, due today/overdue, or starting today           |
 | **Next**     | Context-filtered actionable tasks ready to be picked up                 |
 
-### Focus Tasks
+### Features
 
-- Swipe a task to toggle "Focus" status (add to Today list)
-- Focused tasks appear at the top of the Today list
+- **Context filter** — Tap a context chip to filter the Next list.
+- **Swipe to Focus** — Swipe a task right to toggle "Focus" status (moves it to Today).
+- **Quick Status** — Tap the status badge to change status.
 
 ---
 
@@ -326,8 +310,8 @@ Manage multi-step outcomes.
 
 | Mode           | Behavior                                             |
 | -------------- | ---------------------------------------------------- |
-| **Sequential** | Only the first incomplete task shows in Next Actions |
-| **Parallel**   | All project tasks show in Next Actions               |
+| **Sequential** | Only the first incomplete task shows in the Next Actions list |
+| **Parallel**   | All project tasks show in the Next Actions list               |
 
 ---
 
@@ -338,7 +322,7 @@ Quickly manage tasks with swipe gestures:
 | View             | Swipe Right | Result             |
 | ---------------- | ----------- | ------------------ |
 | **Inbox**        | Done        | Marks task as done |
-| **Next Actions** | (varies)    | Quick action       |
+| **Focus**        | Focus       | Toggles focus status |
 
 ---
 
@@ -383,7 +367,7 @@ Track items delegated or waiting on external events.
 Incubate ideas for the future.
 
 - Review periodically during Weekly Review
-- Activate by moving to Next Actions
+- Activate by moving to Next status
 - Archive if no longer relevant
 
 ---

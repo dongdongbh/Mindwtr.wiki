@@ -33,31 +33,26 @@ Your capture zone. All new tasks land here before processing.
 - **Quick-add syntax** is supported (see [[Getting Started]])
 - **Process Inbox** using the clarify workflow
 
-### ▶️ Next Actions
+### 🎯 Focus
 
-Context-filtered list of actionable tasks.
+Your unified dashboard combining daily planning and next actions.
 
-- Filter by context (e.g., @home, @work, @errands)
-- Filter by energy level (#focused, #lowenergy)
-- Tasks marked as "next" status appear here
-- Sequential projects only show their first incomplete task
+- **Today's Focus** — Up to 3 starred priority tasks for deep work.
+- **Overdue** — Past due items.
+- **Due Today** — Tasks due today.
+- **Next Actions** — Ready tasks without due dates, filtered by context.
+- **Review Due** — Items with tickler dates.
 
-### 📅 Agenda
-
-Your daily focus dashboard showing:
-
-- **Today's Focus** — Up to 3 starred priority tasks (toggle "Top 3 Only" for Zen Mode)
-- **Overdue** — Past due items
-- **Due Today** — Tasks due today
-- **Next Actions** — Ready tasks without due dates
-- **Review Due** — Items with tickler dates
+**Features:**
+- **Context Filters**: Filter Next Actions by context (e.g., @home, @work) or tag.
+- **Top 3 Only**: Toggle to hide everything except your top 3 focus tasks (Zen Mode).
 
 ### 📁 Projects
 
 Multi-step outcomes containing related tasks.
 
-- **Sequential mode** — Only first incomplete task shows in Next Actions
-- **Parallel mode** — All tasks show in Next Actions
+- **Sequential mode** — Only first incomplete task shows in the Next Actions list (Focus view)
+- **Parallel mode** — All tasks show in the Next Actions list
 - **Status** — Active, Waiting, Someday, Archived
 - **Areas of Focus** — Group projects by higher-level areas (e.g., Work, Health) to keep your sidebar organized.
 - **Project tags** — Tag projects and filter by tag
@@ -366,7 +361,7 @@ See [[Desktop Keyboard Shortcuts]] for the complete list.
 - `/` — Open search
 - `?` — Show shortcuts help
 - `gi` — Go to Inbox
-- `gn` — Go to Next Actions
+- `ga` — Go to Focus
 - `j/k` — Move selection down/up
 - `e` — Edit selected task
 - `x` — Toggle done

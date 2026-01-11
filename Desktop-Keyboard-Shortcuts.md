@@ -22,8 +22,7 @@ Change presets in **Settings → Keyboard Shortcuts**.
 | Key Sequence | Destination   |
 | ------------ | ------------- |
 | `gi`         | Inbox         |
-| `gn`         | Next Actions  |
-| `ga`         | Agenda        |
+| `ga`         | Focus         |
 | `gp`         | Projects      |
 | `gc`         | Contexts      |
 | `gr`         | Weekly Review |
@@ -68,8 +67,7 @@ When a task list is visible:
 | Key     | Destination   |
 | ------- | ------------- |
 | `Alt-i` | Inbox         |
-| `Alt-n` | Next Actions  |
-| `Alt-a` | Agenda        |
+| `Alt-a` | Focus         |
 | `Alt-p` | Projects      |
 | `Alt-c` | Contexts      |
 | `Alt-r` | Weekly Review |

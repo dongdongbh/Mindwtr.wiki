@@ -12,7 +12,7 @@ Mindwtr maps directly to GTD concepts:
 | ------------- | -------------------------------------- |
 | Inbox         | Inbox view                             |
 | Clarify       | Processing wizard                      |
-| Next Actions  | Next Actions view (status: `next`)     |
+| Next Actions  | Focus view (Next Actions list)         |
 | Projects      | Projects view                          |
 | Waiting For   | Waiting For view (status: `waiting`)   |
 | Someday/Maybe | Someday/Maybe view (status: `someday`) |
@@ -92,7 +92,7 @@ flowchart TD
 | Status     | Meaning            | View          |
 | ---------- | ------------------ | ------------- |
 | `inbox`    | Not yet processed  | Inbox         |
-| `next`     | Ready to do next   | Next Actions  |
+| `next`     | Ready to do next   | Focus         |
 | `waiting`  | Delegated/blocked  | Waiting For   |
 | `someday`  | Future/maybe       | Someday/Maybe |
 | `done`     | Completed          | Done          |
@@ -120,8 +120,8 @@ Create projects for multi-step outcomes:
 2. Add a new project with name and color
 3. Add tasks to the project
 4. Toggle Sequential/Parallel mode:
-   - **Sequential:** Only first task shows in Next Actions
-   - **Parallel:** All tasks show in Next Actions
+   - **Sequential:** Only first task shows in Focus view
+   - **Parallel:** All tasks show in Focus view
 
 ### Due Dates and Reminders
 
@@ -170,7 +170,7 @@ Schedule 30-90 minutes weekly, same time, same place.
 
 ### Choosing What to Work On
 
-Use the **Agenda** view to see:
+Use the **Focus** view to see:
 - Today's focused tasks (starred items)
 - Next Actions (context-filtered or general)
 - Overdue items
@@ -178,7 +178,7 @@ Use the **Agenda** view to see:
 
 ### Context Filtering
 
-1. Go to **Next Actions** or **Contexts** view
+1. Go to **Focus** or **Contexts** view
 2. Select a context chip (e.g., @home)
 3. See only tasks for that context
 
@@ -194,7 +194,7 @@ Star up to 3 tasks as today's priorities:
 
 ### Morning
 
-1. Open **Agenda** to see today's priorities
+1. Open **Focus** view to see today's priorities
 2. Set up to 3 focus tasks for the day
 3. Start working on the first one (mark as Focus)
 
