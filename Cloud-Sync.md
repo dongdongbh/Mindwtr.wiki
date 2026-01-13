@@ -8,6 +8,11 @@ Mindwtr includes a minimal self-hosted Cloud Sync backend under `apps/cloud`. It
 
 ## Server Setup
 
+You can run the server using **Docker** (recommended) or locally with Bun.
+
+### Using Docker
+See [[Docker Deployment]] for full instructions on running the Cloud Server with Docker Compose.
+
 ### Run Locally
 
 From the repo root:

@@ -38,6 +38,18 @@ sudo dpkg -i mindwtr_*.deb
 sudo apt-get install -f
 ```
 
+### Fedora / RHEL / openSUSE
+
+Download the `.rpm` package from [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases):
+
+```bash
+# Install with rpm
+sudo rpm -i mindwtr-*.rpm
+
+# Or with dnf (Fedora)
+sudo dnf install mindwtr-*.rpm
+```
+
 ### AppImage (Universal)
 
 Works on most Linux distributions:
@@ -63,6 +75,15 @@ For other distributions, use the AppImage or build from source (see [[Developer 
 
 ## Windows
 
+### Scoop (Recommended)
+
+You can easily install and update Mindwtr using [Scoop](https://scoop.sh/):
+
+```powershell
+scoop bucket add mindwtr https://github.com/dongdongbh/homebrew-mindwtr
+scoop install mindwtr
+```
+
 ### Installer (.msi or .exe)
 
 1. Download the installer from [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases)
@@ -77,6 +98,15 @@ The `.exe` standalone can be run without installation (place in any folder).
 ---
 
 ## macOS
+
+### Homebrew (Recommended)
+
+Install using [Homebrew](https://brew.sh/):
+
+```bash
+brew tap dongdongbh/mindwtr
+brew install --cask mindwtr
+```
 
 ### Disk Image (.dmg)
 

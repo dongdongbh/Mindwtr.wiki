@@ -6,6 +6,12 @@ Mindwtr's desktop app can run as a browser app using the Vite build. When runnin
 
 ## Run Locally
 
+You can run the PWA locally using Bun, or use **Docker**.
+
+### Using Docker (Recommended)
+See [[Docker Deployment]] for instructions on running the PWA container.
+
+### Using Bun
 From the repo root:
 
 ```bash

@@ -37,6 +37,7 @@ Mindwtr is **simple by default and powerful when needed**. We focus on reducing 
   - [[Desktop Keyboard Shortcuts]] — Vim and Emacs keybindings
 - [[User Guide Mobile]] — Complete mobile app documentation
   - [[Mobile Installation]] — Install on Android and iOS
+- [[Docker Deployment]] — Run PWA and Cloud Server with Docker
 
 ### GTD Methodology
 - [[GTD Overview]] — Introduction to Getting Things Done
