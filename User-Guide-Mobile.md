@@ -216,6 +216,12 @@ Checklist-first tasks default to View mode for faster checking.
 
 The editor starts minimal. Tap **More options** to reveal advanced fields; any field with existing content stays visible.
 
+### Attachments
+
+You can attach files or links to a task from the editor. Audio notes can be saved as attachments when **Save audio attachments** is enabled.
+
+See [[Attachments]] for details on syncing and cleanup.
+
 ---
 
 ## AI Assistant (Optional)

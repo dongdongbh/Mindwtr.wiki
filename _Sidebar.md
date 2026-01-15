@@ -36,6 +36,8 @@
 * [[Calendar Integration]]
 * [[AI Assistant]]
 * [[Reusable Lists]]
+* [[Attachments]]
+* [[Diagnostics and Logs]]
 
 ---
 

@@ -24,6 +24,8 @@ Config is stored separately:
 | **Windows** | `%APPDATA%/mindwtr/config.toml`               |
 | **macOS**   | `~/Library/Application Support/mindwtr/config.toml` |
 
+> Legacy Tauri builds used `~/.config/tech.dongdongbh.mindwtr/` and `~/.local/share/tech.dongdongbh.mindwtr/` on Linux. These are auto-migrated when detected.
+
 ### Mobile
 
 Data is stored in a local SQLite database, with a JSON sync/backup file:
@@ -48,6 +50,28 @@ Sync via a shared JSON file with any folder-based sync service:
 - iCloud Drive
 - Any network folder
 
+#### Syncthing Notes (Recommended Setup)
+
+Syncthing works well with Mindwtr, but the initial setup order matters.
+
+**Recommended flow:**
+1. Create a single Syncthing folder (e.g., `Mindwtr/`) and let it fully sync.
+2. On desktop, choose that folder in **Settings → Data & Sync → File Sync**.
+3. **Export Backup** to that folder to create `data.json` and `attachments/`.
+4. Wait for Syncthing to finish syncing to your phone.
+5. On mobile, select the same folder in **Settings → Data & Sync**.
+
+**Why you see `attachments (1)` / `attachments (2)`**
+Syncthing creates duplicate folders when both devices create or modify the same folder at the same time. This often happens if both devices open Mindwtr before the initial sync completes.
+
+**How to fix duplicates:**
+1. Pick the “real” `attachments/` folder (usually the one with more files).
+2. Move files from `attachments (1)`/`attachments (2)` into `attachments/`.
+3. Delete the duplicate folders and let Syncthing converge.
+
+**Important:** Don’t sync `~/.local/share/mindwtr` directly. Mobile storage is sandboxed. Use the file sync folder + `data.json` instead.
+If you already synced the app data directory, switch to a dedicated sync folder and re-select it in Settings.
+
 #### OneDrive on Android (Recommended Setup)
 
 Android’s official OneDrive app does **not** keep a local folder in continuous two‑way sync.
@@ -59,7 +83,7 @@ To use OneDrive reliably with Mindwtr on Android, install a “bridge” app:
 Then:
 1. Create a OneDrive folder for Mindwtr (on desktop).
 2. Use the bridge app to sync that folder to a local folder on Android.
-3. In Mindwtr, select the local `data.json` file in **Settings → Data & Sync**.
+3. In Mindwtr, select that local folder in **Settings → Data & Sync** (Mindwtr will use `data.json` inside).
 
 ### 2. WebDAV Sync
 
@@ -98,6 +122,22 @@ Mindwtr uses **Last-Write-Wins (LWW)** per item:
 - When merging, the newer version of each item wins
 - Soft-deleted items (tombstones) are preserved for proper sync
 
+### Conflict Visibility & Clock Skew
+
+After each sync, Mindwtr stores sync stats in settings:
+
+- **Conflicts**: total conflict count and a small sample of conflicting IDs
+- **Clock skew**: max observed timestamp skew between devices
+- **Timestamp fixes**: when `updatedAt < createdAt`, timestamps are corrected during merge
+
+You can see these details in **Settings → Sync** (desktop and mobile). Large skew values usually indicate device clocks are out of sync.
+
+### Attachment Sync & Cleanup
+
+- Attachments are synced **after** metadata merges.
+- Missing attachments remain as placeholders until downloaded.
+- Orphaned attachments are cleaned up automatically (and can be triggered manually on desktop in **Settings → Sync**).
+
 ---
 
 ## Desktop Sync Setup
@@ -116,15 +156,15 @@ Mindwtr will automatically sync on startup and when data changes.
 1. Open **Settings → Data & Sync**
 2. Set **Sync Backend** to **WebDAV**
 3. Enter your WebDAV server details:
-   - **URL** — Full path to sync file (e.g., `https://nextcloud.example.com/remote.php/dav/files/user/Mindwtr/data.json`)
+   - **URL** — Folder URL; Mindwtr will store `data.json` inside (e.g., `https://nextcloud.example.com/remote.php/dav/files/user/Mindwtr`)
    - **Username** — Your WebDAV username
    - **Password** — Your WebDAV password
 4. Click **Save WebDAV**
 
 > **Tip:** For Nextcloud, the URL format is:
-> `https://your-server.com/remote.php/dav/files/USERNAME/path/to/data.json`
+> `https://your-server.com/remote.php/dav/files/USERNAME/path/to/folder`
 >
-> URLs with explicit ports are supported (e.g., `https://example.com:5000/mindwtr/data.json`).
+> URLs with explicit ports are supported (e.g., `https://example.com:5000/mindwtr`).
 
 ## Mobile Sync Setup
 
@@ -139,9 +179,9 @@ Mobile sync requires manually selecting a sync file due to Android/iOS storage r
 ### 2. Select Sync File
 
 1. In **Settings → Data & Sync**
-2. Tap **Select File**
+2. Tap **Select Folder**
 3. Navigate to your sync folder
-4. Select the `data.json` file
+4. Select the folder that contains (or will contain) `data.json`
 
 ### 3. Auto-Sync
 
@@ -182,6 +222,18 @@ This preserves Dropbox/Syncthing/WebDAV workflows while improving speed and data
 ### Multiple Devices
 
 The same workflow applies. Avoid editing on multiple devices simultaneously to prevent conflicts.
+
+---
+
+## Troubleshooting Checklist
+
+- **Confirm `data.json` exists** in your sync folder and is being updated.
+- **Wait for Syncthing to fully sync** before opening Mindwtr on the second device.
+- **Use “Sync” manually** in Settings if you want an immediate pull/push.
+- **Check for duplicate attachment folders** (`attachments (1)`, etc.) and merge them.
+- **Make sure device clocks are correct** (large skew causes conflicts).
+- **Verify folder permissions** (Android SAF may block write access to some folders).
+- **Avoid editing on two devices at the same time** during initial sync.
 
 ---
 
@@ -312,3 +364,4 @@ The `data.json` file structure:
 - [[User Guide Desktop]]
 - [[User Guide Mobile]]
 - [[Getting Started]]
+- [[Attachments]]

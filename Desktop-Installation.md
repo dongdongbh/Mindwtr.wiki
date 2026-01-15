@@ -138,9 +138,17 @@ After installation, your data is stored at:
 
 | Platform    | Location                                          |
 | ----------- | ------------------------------------------------- |
-| **Linux**   | `~/.config/mindwtr/data.json`                     |
+| **Linux**   | `~/.local/share/mindwtr/data.json`                |
 | **Windows** | `%APPDATA%/mindwtr/data.json`                     |
 | **macOS**   | `~/Library/Application Support/mindwtr/data.json` |
+
+Config is stored separately:
+
+| Platform    | Location                                       |
+| ----------- | ---------------------------------------------- |
+| **Linux**   | `~/.config/mindwtr/config.toml`                |
+| **Windows** | `%APPDATA%/mindwtr/config.toml`                |
+| **macOS**   | `~/Library/Application Support/mindwtr/config.toml` |
 
 ---
 
@@ -172,13 +180,17 @@ Use "Add or Remove Programs" in Windows Settings.
 Drag Mindwtr from Applications to Trash.
 
 ### Data Cleanup
-To remove all data, delete the config directory:
+To remove all data, delete both the config and data directories:
 ```bash
 # Linux
 rm -rf ~/.config/mindwtr
+rm -rf ~/.local/share/mindwtr
 
 # macOS
 rm -rf ~/Library/Application\ Support/mindwtr
+
+# Windows (PowerShell)
+Remove-Item -Recurse -Force "$env:APPDATA\\mindwtr"
 ```
 
 ---

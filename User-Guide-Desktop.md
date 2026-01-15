@@ -305,6 +305,7 @@ Configure notifications in Settings:
 | **Project**       | Parent project assignment                           |
 
 **Attachments:** The **Add link** field accepts both URLs and local file paths (e.g., `/home/user/doc.pdf`, `C:\Users\you\file.txt`, or `file://...`).
+See [[Attachments]] for sync, cleanup, and audio notes.
 
 ### Recurring Tasks
 

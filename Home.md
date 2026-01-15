@@ -51,6 +51,8 @@ Mindwtr is **simple by default and powerful when needed**. We focus on reducing 
 - [[Calendar Integration]] — External calendars (ICS)
 - [[AI Assistant]] — Optional BYOK assistant
 - [[Reusable Lists]] — Templates and checklist reset
+- [[Attachments]] — Files, links, and audio notes
+- [[Diagnostics and Logs]] — Debug logging and log locations
 
 ### Developer Documentation
 - [[Developer Guide]] — Development setup and overview

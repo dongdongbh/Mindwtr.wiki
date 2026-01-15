@@ -66,7 +66,7 @@ The server hashes the token (SHA-256) and uses it as the filename, so each token
 In **Settings → Sync**:
 
 1. Set **Sync Backend** to **Cloud**
-2. Set **Cloud URL** to `https://your-domain.example/v1/data`
+2. Set **Cloud URL** to `https://your-domain.example/v1` (Mindwtr will append `/data`)
 3. Set **Access Token** to any long random string you control
 
 ---

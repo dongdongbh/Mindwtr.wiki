@@ -53,7 +53,7 @@ Mindwtr already works with OneDrive **via file sync**:
 - **Windows/macOS:** Put your Mindwtr `data.json` inside your OneDrive folder. OneDrive handles the sync automatically.
 - **Android:** The official OneDrive app does **not** provide true two‑way folder sync.  
   Use a helper “bridge” app such as **OneSync (Autosync for OneDrive)** or **FolderSync** to keep a local folder synced.  
-  Then point Mindwtr to that local `data.json` file in **Settings → Data & Sync**.
+  Then point Mindwtr to that local folder in **Settings → Data & Sync** (Mindwtr uses `data.json` inside).
 
 This is the same approach used by local‑first apps like Obsidian.
 
@@ -237,7 +237,7 @@ We recommend using one sync folder to avoid conflicts. Pick one service (Dropbox
 
 ### How do I backup my data?
 
-**Desktop:** Your data is in the config folder. Back up `data.json`.
+**Desktop:** Your data is in the data folder. Back up `data.json`.
 **Mobile:** Use Export Backup in Settings to save a copy.
 
 ### Can I restore deleted tasks?
