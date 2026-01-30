@@ -1,12 +1,18 @@
 # User Guide: Mobile
 
-The Mindwtr mobile app is built with React Native and Expo, providing a native experience on Android and iOS.
+The Mindwtr mobile app is built with React Native and Expo. Android is fully supported; iOS is currently available via simulator builds.
 
 ## Overview
 
 The mobile app uses tab navigation for main views and a drawer for additional views.
 
 ---
+
+## Interaction Patterns
+
+- **Tap** to open and edit tasks.
+- **Swipe** for quick actions (see Swipe Actions section below).
+- **Share sheet** adds items directly to your Inbox.
 
 ## Navigation
 

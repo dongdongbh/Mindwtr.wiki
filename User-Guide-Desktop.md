@@ -8,6 +8,13 @@ The desktop app features a sidebar navigation with all GTD views and a main cont
 
 ---
 
+## Interaction Patterns
+
+- **Single click** toggles task details.
+- **Double click** opens full edit mode.
+- **Right click** opens context menus (projects, tasks).
+- **Keyboard first**: global shortcuts and Vim/Emacs modes are optimized for desktop workflows.
+
 ## Focus Mode
 
 Use Focus Mode to hide the sidebar and keep the list centered (800px max width).
@@ -196,7 +203,7 @@ Save frequently used searches for quick access:
 
 Capture tasks from anywhere on your desktop without switching windows:
 
-1. Press the global hotkey (hardcoded to Alt+Shift+A)
+1. Press the global hotkey (Ctrl+Shift+A on Windows/Linux, Cmd+Shift+A on macOS)
 2. Type your task with quick-add syntax
 3. Press Enter to add to Inbox
 4. Continue what you were doing
@@ -265,6 +272,10 @@ Mindwtr sends desktop notifications to keep you on track:
 Configure notifications in Settings:
 - Enable/disable notifications
 - Set reminder lead time
+
+**Platform notes:**
+- **macOS** will prompt for notification permission the first time you enable it.
+- **Linux** requires a running notification daemon (GNOME/KDE, etc.).
 
 ---
 
