@@ -192,7 +192,7 @@ Tap **Process Inbox** to start the clarify workflow:
    - Yes → Do it now, mark Done
    - No → Continue
 
-3. **What's next?**
+3. **Who should do it?**
    - I'll do it → Add context, move to Next Actions
    - Delegate → Move to Waiting For
 
@@ -221,7 +221,7 @@ Your primary dashboard for doing.
 - **Context filter** — Tap a context chip to filter the Next list.
 - **Swipe to Focus** — Swipe a task right to toggle "Focus" status (moves it to Today).
 - **Quick Status** — Tap the status badge to change status.
-- **Pomodoro (Optional)** — Enable in **Settings → GTD → Features → Pomodoro timer** to show a focus/break timer panel linked to your current task.
+- **Pomodoro (Optional)** — Enable in **Settings → GTD → Features → Pomodoro timer** to show a focus/break timer panel linked to your current task. You can also add one optional custom preset there.
 
 ---
 
@@ -257,8 +257,10 @@ Markdown checkbox lines can populate checklist items when you save.
 Recurring tasks support two strategies:
 - **Strict** (fixed cadence)
 - **Repeat after completion** (next date from completion time)
+- **Ends: Never / On date / After N occurrences**
 
 Use the recurrence field in the task editor, then toggle **Repeat after completion** when needed.
+The same sheet lets you stop a series on a target date or after a fixed number of total occurrences.
 
 ### Attachments
 
