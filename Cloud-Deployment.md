@@ -30,6 +30,8 @@ The same cloud service handles both:
 
 `PUT /v1/data` is merge-based, not a blind replacement. The server reads the current namespace snapshot, merges it with the uploaded snapshot using Mindwtr's normal revision-aware sync rules, validates the merged data, and then writes it back. A client that uploads an older or partial view should not expect to erase newer remote records simply by sending a full JSON payload.
 
+REST reference fields must point to live records. For example, creating or patching a project with an `areaId` whose area was soft-deleted returns `404 Area not found` rather than attaching the project to a tombstone.
+
 ## Environment Baseline
 
 Minimum production baseline:
@@ -179,6 +181,8 @@ DELETE /v1/attachments/orphans
 
 Run this after restore operations or as a periodic maintenance task if you want server-side cleanup of files that became unreachable outside the normal client delete flow. The endpoint scans the authenticated token namespace only and returns counts for scanned, kept, deleted, and failed file paths.
 
+The cleanup skips attachment files modified in the last five minutes so an upload followed by a later `/v1/data` reference cannot be deleted by a concurrent maintenance run.
+
 ## Upgrade Procedure
 
 Safe rolling procedure:
@@ -224,7 +228,7 @@ Add host/container metrics:
 Clock note:
 
 - The server participates in merge and repair on `PUT /v1/data`, so host clock drift can still affect request logs and rate-limit windows. Keep NTP or equivalent time sync enabled.
-- Merge repair timestamps are chosen from payload timestamps when available, which limits the effect of a drifting server clock on stored sync records.
+- Merge repair timestamps are chosen from payload timestamps when available, capped at five minutes beyond the server clock. This limits the effect of a drifting server clock without letting far-future client timestamps poison stored sync records.
 
 ## Failure Modes
 
