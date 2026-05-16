@@ -1,12 +1,40 @@
 # Local API Server
 
-Mindwtr includes an optional local REST API server for scripting and integrations. On desktop-compatible paths it keeps `mindwtr.db` and `data.json` in sync so automation changes are visible both before and after the app starts.
+Mindwtr includes an optional local REST API server for scripting and integrations. On desktop it runs inside the app binary and uses the same local storage paths as the app. The repository also includes a Bun helper for development and advanced scripting.
+
+---
+
+## Desktop Toggle
+
+Desktop builds can start the local REST API without running source code:
+
+- Open **Settings -> Advanced**.
+- Enable **Local API server**.
+- Keep the default port `3456` or choose another localhost port.
+
+The app binds to `127.0.0.1` only. Mobile binaries do not expose a local REST API surface.
+
+### Development Helper
+
+The repo helper is still available when you want to run the API outside the desktop app or point it at explicit files.
 
 ---
 
 ## Quick Start
 
-From the repo root:
+From the desktop app:
+
+```text
+Settings -> Advanced -> Enable local API server
+```
+
+Default URL:
+
+```text
+http://127.0.0.1:3456
+```
+
+From the repo root with Bun:
 
 ```bash
 bun install
